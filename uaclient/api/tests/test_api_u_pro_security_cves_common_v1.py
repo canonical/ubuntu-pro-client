@@ -234,6 +234,59 @@ class TestVulnerabilityParser:
         )
 
 
+class TestIsVulnerabilityValidButNotFixable:
+    @pytest.mark.parametrize(
+        "installed_source_version,expected",
+        (
+            # Installed source is older than the fix: affected, no known fix
+            ("1.1.3", True),
+            # Installed source is exactly the fixed version: already fixed
+            ("1.1.4", False),
+            # Installed source is newer than the fix: already fixed
+            ("1.1.5", False),
+        ),
+    )
+    @mock.patch(
+        M_PATH + "VulnerabilityParser._get_installed_source_pkg_version"
+    )
+    def test_binary_missing_from_fixed_source_version(
+        self,
+        m_get_installed_source_pkg_version,
+        installed_source_version,
+        expected,
+    ):
+        m_get_installed_source_pkg_version.return_value = (
+            installed_source_version
+        )
+        parser = ConcreteVulnerabilityParser()
+        assert expected is parser.is_vulnerability_valid_but_not_fixable(
+            vuln_bin_fix_version=None,
+            bin_pkg_name="test1-bin",
+            vuln_source_fixed_version="1.1.4",
+        )
+
+    @mock.patch(
+        M_PATH + "VulnerabilityParser._get_installed_source_pkg_version"
+    )
+    def test_installed_source_equal_to_fixed_is_not_reported(
+        self, m_get_installed_source_pkg_version
+    ):
+        m_get_installed_source_pkg_version.return_value = "1.1.4"
+        parser = ConcreteVulnerabilityParser()
+        result = parser.get_vulnerabilities_for_installed_pkgs(
+            VULNERABILITIES_DATA, {"test1": {"test1-bin": "1.1.4"}}
+        )
+        # CVE-2022-86782 is fixed in source 1.1.4, which is what is
+        # installed, even though test1-bin is not built from it anymore.
+        reported = [
+            cve["name"]
+            for cve in result.vulnerabilities_info["packages"]["test1-bin"][
+                "cves"
+            ]
+        ]
+        assert "CVE-2022-86782" not in reported
+
+
 class TestGetVulnerabilityFixStatus:
     @pytest.mark.parametrize(
         "affected_pkgs,expected_state",
