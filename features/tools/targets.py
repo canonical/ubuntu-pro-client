@@ -12,8 +12,8 @@ DEFAULT_DATA_PATH = os.path.join(
     "targets.yaml",
 )
 
-_MACHINE_TYPE_RE = re.compile(r"^[a-z0-9]+([.-][a-z0-9]+)*$")
-_RELEASE_RE = re.compile(r"^[a-z]+$")
+_MACHINE_TYPE_RE = re.compile(r"[a-z0-9]+([.-][a-z0-9]+)*")
+_RELEASE_RE = re.compile(r"[a-z]+")
 
 
 class ApplicabilityDataError(ValueError):
@@ -86,7 +86,7 @@ def _validate(offered: Mapping[str, Any]) -> Dict[str, FrozenSet[str]]:
         raise ApplicabilityDataError("no machine types are defined")
     validated = {}  # type: Dict[str, FrozenSet[str]]
     for machine_type, releases in offered.items():
-        if not isinstance(machine_type, str) or not _MACHINE_TYPE_RE.match(
+        if not isinstance(machine_type, str) or not _MACHINE_TYPE_RE.fullmatch(
             machine_type
         ):
             raise ApplicabilityDataError(
@@ -100,7 +100,9 @@ def _validate(offered: Mapping[str, Any]) -> Dict[str, FrozenSet[str]]:
             )
         seen = set()  # type: Set[str]
         for release in releases:
-            if not isinstance(release, str) or not _RELEASE_RE.match(release):
+            if not isinstance(release, str) or not _RELEASE_RE.fullmatch(
+                release
+            ):
                 raise ApplicabilityDataError(
                     "{}: invalid release name: {!r}".format(
                         machine_type, release

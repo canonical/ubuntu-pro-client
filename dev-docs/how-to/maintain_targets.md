@@ -2,8 +2,8 @@
 
 `features/targets.yaml` lists which Ubuntu releases each machine type is
 offered on. A target is one release on one machine type, such as noble on
-`lxd-vm`. A target that the file does not list cannot be used in a feature
-test.
+`lxd-vm`. The file is the reference for which targets are offered; the
+feature tests do not yet check against it.
 
 Update the file when:
 
@@ -185,10 +185,12 @@ and the development release. Check the releases in those categories:
 ```bash
 ubuntu-distro-info --supported-esm
 ubuntu-distro-info --supported
+ubuntu-distro-info --devel
 ```
 
 `lxd-container` and `lxd-vm` should include all the releases listed by those
-two commands.
+commands. `--supported` already includes the development release; `--devel`
+confirms which one it is.
 
 ## Validate the change
 

@@ -98,6 +98,9 @@ class TestValidation:
             ),
             pytest.param({"wsl": [""]}, "invalid release name", id="blank"),
             pytest.param(
+                {"wsl": ["jammy\n"]}, "invalid release name", id="newline"
+            ),
+            pytest.param(
                 {"wsl": [22]}, "invalid release name", id="non-string-release"
             ),
             pytest.param(
@@ -111,6 +114,9 @@ class TestValidation:
             ),
             pytest.param(
                 {"": ["jammy"]}, "invalid machine type", id="blank-name"
+            ),
+            pytest.param(
+                {"wsl\n": ["jammy"]}, "invalid machine type", id="name-newline"
             ),
             pytest.param(
                 {1: ["jammy"]}, "invalid machine type", id="non-string-name"
@@ -172,8 +178,8 @@ class TestRepositoryData:
             ("resolute", "aws.pro-fips", False),
             ("focal", "aws.pro-fips", True),
             ("jammy", "gcp.pro-fips", True),
-            ("questing", "lxd-vm", True),
-            ("questing", "aws.pro", False),
+            ("tenacious", "lxd-vm", True),
+            ("tenacious", "aws.pro", False),
             ("bionic", "wsl", False),
             ("noble", "wsl", True),
             ("jammy", "wsl", True),
