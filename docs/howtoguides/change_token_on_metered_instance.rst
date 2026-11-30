@@ -18,7 +18,7 @@ See :ref:`what-is-auto-attach` for details.
     Changing the token does **not** stop your cloud provider from billing
     you for the Ubuntu Pro instance. Billing is handled entirely by the cloud
     provider, and detaching or removing ``ubuntu-pro-auto-attach`` has no
-    effect on it. To stop being billed, stop using the instance.
+    effect on it. To stop being billed, stop running the instance.
 
 #. Remove the ``ubuntu-pro-auto-attach`` package so the instance does not
    re-attach automatically:
