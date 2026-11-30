@@ -100,6 +100,7 @@ will direct you in setting up your Public Cloud environment.
 
    Create a customized Cloud Ubuntu Pro image <howtoguides/create_pro_golden_image>
    Cloud Ubuntu Pro images with FIPS updates <howtoguides/create_a_fips_updates_pro_cloud_image>
+   Change your Pro token on a metered instance <howtoguides/change_token_on_metered_instance>
 
 Ubuntu Pro Client LXD integration
 =================================
