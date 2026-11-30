@@ -9,7 +9,6 @@ lxd-container:
   - focal
   - jammy
   - noble
-  - questing
   - resolute
   - stonking
   - tenacious
@@ -19,7 +18,6 @@ lxd-vm:
   - focal
   - jammy
   - noble
-  - questing
   - resolute
   - stonking
   - tenacious
@@ -29,7 +27,6 @@ aws.generic:
   - focal
   - jammy
   - noble
-  - questing
   - resolute
   - stonking
 
@@ -38,7 +35,6 @@ azure.generic:
   - focal
   - jammy
   - noble
-  - questing
   - resolute
   - stonking
 
@@ -47,7 +43,6 @@ gcp.generic:
   - focal
   - jammy
   - noble
-  - questing
   - resolute
   - stonking
 
