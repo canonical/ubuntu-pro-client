@@ -76,6 +76,25 @@ def _errors(root):
     return [str(d) for d in excinfo.value.diagnostics]
 
 
+OUTLINE = """\
+Feature: F
+  Scenario Outline: {name}
+    Given a `<release>` `<machine_type>` machine
+{extra}
+    Examples:
+{table}
+"""
+
+
+def _outline(tmp_path, table, name="S", extra=""):
+    content = OUTLINE.format(
+        name=name,
+        extra=textwrap.indent(textwrap.dedent(extra), "    ").rstrip(),
+        table=textwrap.indent(textwrap.dedent(table), "      "),
+    )
+    return _write(tmp_path, content)
+
+
 class TestValidFeature:
     def test_full_model(self, tmp_path):
         suite = read_suite(_write(tmp_path, VALID), ["a.feature"])
@@ -178,8 +197,9 @@ class TestRejectedSource:
             """,
         )
         (error,) = _errors(root)
-        assert error.startswith("a.feature:")
-        assert "invalid Gherkin" in error
+        assert error.startswith("a.feature:6: invalid Gherkin: Parser failure")
+        assert "\n" not in error
+        assert str(tmp_path) not in error
 
     def test_empty_examples(self, tmp_path):
         root = _write(
@@ -265,33 +285,6 @@ class TestRejectedSource:
         )
         assert [f.path for f in suite.features] == ["specs/a.fakefeature"]
 
-
-OUTLINE = """\
-Feature: F
-  Scenario Outline: {name}
-    Given a `<release>` `<machine_type>` machine
-{extra}
-    Examples:
-{table}
-"""
-
-
-VALID_TABLE = """\
-| release | machine_type |
-| a       | b            |
-"""
-
-
-def _outline(tmp_path, table, name="S", extra=""):
-    content = OUTLINE.format(
-        name=name,
-        extra=textwrap.indent(textwrap.dedent(extra), "    ").rstrip(),
-        table=textwrap.indent(textwrap.dedent(table), "      "),
-    )
-    return _write(tmp_path, content)
-
-
-class TestMoreRejectedSource:
     def test_outline_without_examples(self, tmp_path):
         root = _write(
             tmp_path,
@@ -389,7 +382,7 @@ class TestReadFeature:
             read_feature(root, "a.feature")
 
 
-class TestBehaveBehaviourTheReaderRelies:
+class TestBehaveBehaviourTheReaderReliesOn:
     def test_row_as_dict_maps_headings_to_cells(self):
         parsed = parse_feature(
             textwrap.dedent(

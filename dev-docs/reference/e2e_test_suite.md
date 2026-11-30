@@ -51,13 +51,13 @@ A scenario is one named behavior that a maintainer recognizes, selects, and
 reports on, for example `Fix command on an unattached machine`.
 
 Scenario names must be unique within a feature file. When similar behavior
-needs different setup or assertions, each authored `Scenario` or
-`Scenario Outline` must have a name that explains the difference.
+needs different setup or assertions, each scenario must have a name
+that explains the difference.
 
 ### Parameter group
 
-A parameter group is one set of cases that shares one coverage
-declaration. In Behave, it is an `Examples` block.
+A parameter group is a set of cases in one scenario that are declared
+together, so they share the same tags. In Behave, it is an `Examples` block.
 
 For example, the following is a parameter group:
 
@@ -116,7 +116,9 @@ skipped, or error.
 
 ## Canonical scenario shape
 
-Release-dependent tests use a `Scenario Outline` with an `Examples` block:
+In Behave, every scenario is a `Scenario Outline` with at least one
+`Examples` block, and every `Examples` block has `release` and `machine_type`
+columns:
 
 ```gherkin
 Scenario Outline: Call Livepatched CVEs endpoint
@@ -124,27 +126,32 @@ Scenario Outline: Call Livepatched CVEs endpoint
 
   Examples: ubuntu release
     | release | machine_type |
-    | xenial  | lxd-vm       |
+    | noble   | lxd-vm       |
 ```
 
-Using the same outline-and-table shape for all scenarios keeps parsing,
-coverage declarations, and maintenance consistent.
+A test that runs on a single target still uses this shape, with one row.
 
 ## Structural errors
 
 A **structural error** means a tool cannot safely describe part of the suite.
-Examples include a feature file that cannot be parsed, an invalid declaration,
-or a release-dependent row without enough information to identify its target.
-Structural errors make validation fail and identify the affected source.
+Structural errors make validation fail and give the file and line of each
+problem.
+
+To list the structural errors in the current suite, run this from the
+repository root:
+
+```sh
+# Create the environment
+tox -e tools-test
+.tox/tools-test/bin/python -m features.tools.suite
+```
 
 ## How Behave maps to these names
 
 | Behave source | Suite concept |
 | --- | --- |
 | `.feature` file | Feature |
-| `Scenario` or `Scenario Outline` node | Scenario |
+| `Scenario Outline` node | Scenario |
 | `Examples` block | Parameter group |
 | `Examples` row | Case |
 | `release` and `machine_type` values | Target |
-| Coverage tags on an `Examples` block | Coverage declaration |
-| File and line information | Source reference |

@@ -122,7 +122,9 @@ def _parse(
         parsed = parse_file(os.path.join(repo_root, path))
     except ParserError as e:
         line = getattr(e, "line", None) or 1
-        message = "invalid Gherkin: {}".format(getattr(e, "message", e))
+        # str(e) prefixes the absolute path; args[0] is the bare reason.
+        reason = str(e.args[0]).strip()
+        message = "invalid Gherkin: {}".format(reason)
         return None, [Diagnostic(SourceRef(path, line), message)]
     except (OSError, UnicodeDecodeError) as e:
         return None, [Diagnostic(SourceRef(path, 1), "cannot read: %s" % e)]
