@@ -31,12 +31,15 @@ A release that is not listed for a machine type is not applicable to it.
 
 1. Find which machine types offer the release (see
    [Check what a publisher offers](#check-what-a-publisher-offers)).
-2. Add the codename to each of those machine types, after the previous
+2. Filter out any releases that are not currently supported under the interim,
+   LTS, ESM, or legacy ESM policies. Cloud images for previously-supported
+   interim release may still be listed, for example.
+3. Add the codename to each of those machine types, after the previous
    release.
-3. Leave the release out of any machine type that does not offer it. For
+4. Leave the release out of any machine type that does not offer it. For
    example, no cloud publishes Pro images for interim releases, so an interim
    release belongs under the `*.generic` and LXD types only.
-4. Run the check described in [Validate the change](#validate-the-change).
+5. Run the check described in [Validate the change](#validate-the-change).
 
 ## Add a machine type
 
