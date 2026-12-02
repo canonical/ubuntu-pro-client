@@ -32,8 +32,10 @@ A release that is not listed for a machine type is not applicable to it.
 1. Find which machine types offer the release (see
    [Check what a publisher offers](#check-what-a-publisher-offers)).
 2. Filter out any releases that are not currently supported under the interim,
-   LTS, ESM, or legacy ESM policies. Cloud images for previously-supported
-   interim release may still be listed, for example.
+   LTS, or ESM policies. Cloud images for previously-supported interim release
+   may still be listed, for example. For why Legacy ESM releases leave `main`
+   and how maintenance branches work, see the
+   [Ubuntu release and branch policy](../explanation/release_and_branch_policy.md) 
 3. Add the codename to each of those machine types, after the previous
    release.
 4. Leave the release out of any machine type that does not offer it. For
