@@ -15,7 +15,7 @@ The recommended way to get a working development environment is
 Install it, then from the repository root run:
 
 ```bash
-workshop test
+workshop run test
 ```
 
 Workshop handles the Python toolchain automatically and exposes `workshop <COMMAND>` for common tasks.
