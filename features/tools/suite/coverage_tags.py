@@ -203,8 +203,8 @@ def decode_coverage(
 
     releases and machine_types are what tag names are checked against.
     """
-    groups = []  # type: List[GroupCoverage]
-    diagnostics = []  # type: List[Diagnostic]
+    groups: List[GroupCoverage] = []
+    diagnostics: List[Diagnostic] = []
     for feature in suite.features:
         diagnostics += _misplaced(feature.source, "feature", feature.tags)
         for scenario in feature.scenarios:
@@ -250,8 +250,8 @@ def _decode_group(
     if not coverage_tags:
         return None, [Diagnostic(group.source, "no coverage tags")]
 
-    parsed_tags = []  # type: List[Tuple[str, _ParsedTag]]
-    messages = []  # type: List[str]
+    parsed_tags: List[Tuple[str, _ParsedTag]] = []
+    messages: List[str] = []
     for tag in coverage_tags:
         try:
             parsed = _parse(tag)
@@ -386,7 +386,7 @@ def _repeated(tags: List[Tuple[str, _ParsedTag]]) -> List[str]:
     Two bounds of one kind on one line, or two exceptions for one release and
     machine type, repeat the same tag even when their values differ.
     """
-    by_key = defaultdict(list)  # type: Dict[tuple, List[str]]
+    by_key: Dict[tuple, List[str]] = defaultdict(list)
     for tag, parsed in tags:
         by_key[parsed.key()].append(tag)
     return [
