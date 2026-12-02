@@ -38,8 +38,8 @@ class _BlockTags:
         self.fixed = False
         self.selectors: Set[Selector] = set()
         self.machine_types: Set[str] = set()
-        self.bounds = []  # type: List[_BoundTag]
-        self.skips = []  # type: List[Skip]
+        self.bounds: List[_BoundTag] = []
+        self.skips: List[Skip] = []
 
 
 class _ParsedTag:
@@ -60,12 +60,21 @@ class _ParsedTag:
 
 @dataclass(frozen=True)
 class _FixedTag(_ParsedTag):
+    """`releases:fixed`: the group's current targets are its whole coverage
+    intent.
+    """
+
     def add_to(self, block: _BlockTags) -> None:
         block.fixed = True
 
 
 @dataclass(frozen=True)
 class _SelectorTag(_ParsedTag):
+    """A release selector such as `releases:lts_supported` or
+    `releases:interim`, representing which releases a rolling declaration
+    follows.
+    """
+
     selector: Selector
 
     def add_to(self, block: _BlockTags) -> None:
@@ -74,6 +83,8 @@ class _SelectorTag(_ParsedTag):
 
 @dataclass(frozen=True)
 class _MachineTypeTag(_ParsedTag):
+    """`machine_types:<name>`, such as `machine_types:lxd-vm`."""
+
     name: str
 
     def name_problems(
@@ -87,6 +98,10 @@ class _MachineTypeTag(_ParsedTag):
 
 @dataclass(frozen=True)
 class _BoundTag(_ParsedTag):
+    """An inclusive limit on one line, e.g., `releases:since:lts:jammy` for a
+    lower bound and/or `releases:until:lts:noble` for upper bound.
+    """
+
     kind: str  # "since" (lower) or "until" (upper)
     line: Line
     release: str
@@ -114,6 +129,15 @@ class _BoundTag(_ParsedTag):
 
 @dataclass(frozen=True)
 class _SkipTag(_ParsedTag):
+    """A release left out of a rolling declaration.
+
+    E.g., `releases:skip:focal` to skip every machine type, or
+    `releases:skip:jammy+lxd-vm` to skip one.
+
+    An expiry on a skip is added as
+    `releases:skip:jammy+lxd-vm:expires:2030-01-31`.
+    """
+
     skip: Skip
 
     def key(self) -> tuple:
@@ -145,7 +169,10 @@ def _unknown_machine_type(
 
 @dataclass(frozen=True)
 class GroupCoverage:
-    """One parameter group's declaration and its non-coverage tags."""
+    """One parameter group's declaration.
+
+    `other_tags` are the non-coverage tags on the scenario.
+    """
 
     scenario: ScenarioId
     source: SourceRef  # the parameter group
@@ -155,7 +182,8 @@ class GroupCoverage:
 
 @dataclass(frozen=True)
 class DecodeResult:
-    """What decoded, and every problem found. Groups are independent."""
+    """The coverage groups that were decoded and every problem found while
+    decoding."""
 
     groups: Tuple[GroupCoverage, ...]
     diagnostics: Tuple[Diagnostic, ...]
@@ -165,7 +193,7 @@ class DecodeResult:
 
 
 class _BadTag(Exception):
-    """One tag that does not match the grammar."""
+    """A tag that does not match the grammar."""
 
 
 def decode_coverage(

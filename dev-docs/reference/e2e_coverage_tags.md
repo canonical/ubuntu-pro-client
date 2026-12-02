@@ -33,7 +33,6 @@ The following table enumerates all allowed coverage tags:
 | `@releases:fixed` | A fixed declaration |
 | `@releases:lts_supported` | Follow LTS releases in standard support |
 | `@releases:lts_esm` | Follow LTS releases in ESM only |
-| `@releases:lts_legacy` | Follow LTS releases in legacy support |
 | `@releases:interim` | Follow interim releases |
 | `@releases:latest_lts` | Follow the newest LTS release |
 | `@machine_types:<name>` | Test on this machine type (repeat for more) |
@@ -55,6 +54,27 @@ A block has exactly one declaration, written as one set of coverage tags:
   Bounds and skips are optional, and must agree with the selectors: a bound or
   skip is for a line that has a selector, and a skip sits inside its line's
   bounds.
+
+### Where the tags go in Behave
+
+In Behave, the tags go on the line above the `Examples` block, which is the
+parameter group they describe:
+
+```gherkin
+Scenario Outline: Call Livepatched CVEs endpoint
+  Given a `<release>` `<machine_type>` machine
+
+  @releases:lts_supported
+  @machine_types:lxd-vm
+  Examples: ubuntu release
+    | release  | machine_type |
+    | jammy    | lxd-vm       |
+    | noble    | lxd-vm       |
+    | resolute | lxd-vm       |
+
+```
+
+Coverage tags on a feature or scenario are not valid coverage declarations.
 
 ### Running the validation
 

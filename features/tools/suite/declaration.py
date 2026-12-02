@@ -13,11 +13,13 @@ from features.tools.suite.releases import Line
 
 
 class Selector(Enum):
-    """A group of releases that a rolling declaration follows."""
+    """A group of releases that a rolling declaration follows.
+
+    Each value is written as a tag, such as `releases:lts_supported`.
+    """
 
     LTS_SUPPORTED = "lts_supported"
     LTS_ESM = "lts_esm"
-    LTS_LEGACY = "lts_legacy"
     INTERIM = "interim"
     LATEST_LTS = "latest_lts"
 
@@ -28,7 +30,11 @@ class Selector(Enum):
 
 @dataclass(frozen=True)
 class LineBounds:
-    """Inclusive release bounds for one line."""
+    """Inclusive release bounds for one line.
+
+    A `lower` bound is parsed from `releases:since:<line>:<release>` and an
+    `upper` bound from `releases:until:<line>:<release>`.
+    """
 
     line: Line
     lower: Optional[str] = None
@@ -37,7 +43,8 @@ class LineBounds:
 
 @dataclass(frozen=True)
 class Skip:
-    """A release left out of a rolling declaration.
+    """A release that is left out of a rolling declaration that it would
+    otherwise be applicable to.
 
     If no machine type is given, the exception applies on every machine type.
     The exception applies through its expiry date, if it has one.
@@ -50,7 +57,11 @@ class Skip:
 
 @dataclass(frozen=True)
 class Fixed:
-    """The group's current rows are its complete coverage intent."""
+    """A group's current rows are its complete coverage intent and do not
+    track release lifecycles.
+
+    Written as the single tag `releases:fixed`.
+    """
 
 
 @dataclass(frozen=True)
