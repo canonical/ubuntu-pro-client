@@ -69,6 +69,11 @@ See [Ubuntu release and branch policy](../explanation/release_and_branch_policy.
 For each cloud, list the images the publisher offers, then work out which
 releases each machine type (`generic`, `pro`, `pro-fips`) has an image for.
 
+These examples use the cloud provider CLIs. Before continuing, ensure
+you have set up your cloud credentials. See [the integration testing guide](../how-to/integration_testing.md)
+for details on setting those up. You'll need to be authenticated against the
+cloud providers to use these commands.
+
 ### AWS
 
 Canonical publishes generic and Pro images as SSM parameters. This lists them
