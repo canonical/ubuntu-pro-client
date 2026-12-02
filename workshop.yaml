@@ -1,11 +1,33 @@
 name: ubuntu-pro-client
 base: ubuntu@24.04
 sdks:
+  - name: system
+    slots:
+      # GitHub PAT, read from the host keyring each time gh runs. Secrets never
+      # auto-connect: connect it to the gh-cli SDK's github-token plug with
+      # "workshop connect".
+      github-token:
+        interface: secret
+        attributes:
+          service: github
+          account: workshop-agents
+  - name: project-ubuntu-pro-client
+  - name: gh-cli
+    channel: latest/stable
   - name: uv
+    channel: latest/stable
+  - name: copilot
     channel: latest/stable
 
 actions:
-  test: uv run tox -e test "$@"
-  lint: uv run tox -e flake8 "$@"
+  # Arguments go to pytest. Without arguments, tox runs its default coverage
+  # command, which a bare "--" would replace.
+  test: uv run tox -e test ${1:+-- "$@"}
+  # The formatting and style checks that CI runs.
+  lint: uv run tox -e black,isort,flake8 "$@"
   typecheck: uv run tox -e mypy "$@"
-  format: uv run tox -e black "$@"
+  # Rewrite the files that lint checks with black and isort.
+  format: uv run tox -e format "$@"
+  # Print misspelled words in user-facing messages, as CI does.
+  spellcheck: hunspell -p tools/spellcheck-allowed-words.txt -l uaclient/messages/__init__.py
+  copilot: copilot "$@"

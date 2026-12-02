@@ -1,2 +1,2 @@
 apt update
-apt install devscripts equivs
+apt install -y devscripts equivs hunspell

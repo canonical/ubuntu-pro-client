@@ -1,2 +1,3 @@
-sudo make deps
-pre-commit install
+# Install the package build dependencies. mk-build-deps leaves .buildinfo and
+# .changes files in the working directory, so run it outside the checkout.
+(cd "$(mktemp -d)" && sudo make -f /project/Makefile deps)
