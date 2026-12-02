@@ -171,7 +171,7 @@ def _unknown_machine_type(
 class GroupCoverage:
     """One parameter group's declaration.
 
-    `other_tags` are the non-coverage tags on the scenario.
+    `other_tags` are the non-coverage tags on the parameter group.
     """
 
     scenario: ScenarioId
