@@ -191,14 +191,11 @@ def _load_inputs(
         r for r in applicability.releases if releases.line_of(r) is None
     )
     if unknown:
-        source = SourceRef(TARGETS_PATH, 1)
+        # targets.yaml is parsed without positions, so no line is reported.
         raise _InputError(
             [
-                str(
-                    Diagnostic(
-                        source,
-                        "release {!r} is not a known Ubuntu release".format(r),
-                    )
+                "{}: release {!r} is not a known Ubuntu release".format(
+                    TARGETS_PATH, r
                 )
                 for r in unknown
             ]

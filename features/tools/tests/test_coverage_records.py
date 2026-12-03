@@ -367,7 +367,7 @@ class TestFailures:
         code, out, err = _run(repo, capsys)
         assert code == 1
         assert out.splitlines() == [
-            "features/targets.yaml:1: release 'typo' is not a known Ubuntu "
+            "features/targets.yaml: release 'typo' is not a known Ubuntu "
             "release"
         ]
         assert err == "1 problem(s) found\n"
