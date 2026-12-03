@@ -1,5 +1,4 @@
-"""The Ubuntu releases that coverage tags are checked against.
-"""
+"""The Ubuntu releases that coverage tags are checked against."""
 
 import csv
 from dataclasses import dataclass
@@ -66,7 +65,7 @@ def load_ubuntu_releases(
     """
     releases = []
     try:
-        with open(path, encoding="utf-8", newline="") as stream:
+        with open(path, encoding="utf-8-sig", newline="") as stream:
             reader = csv.DictReader(stream)
             columns = reader.fieldnames or []
             missing = [c for c in _REQUIRED_COLUMNS if c not in columns]

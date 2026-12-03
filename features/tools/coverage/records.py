@@ -1,9 +1,9 @@
 """Print one coverage record per parameter group, as JSON.
 
 A record holds what a parameter group actually runs (based on its test cases
-and targets) and what its coverage tags say it should cover. If there are
-problems parsing the coverage records, this prints diagnostic info on each
-problem it encountered.
+and targets) and what its coverage tags say it should cover. If any input has
+a problem (a data file, a feature file, a coverage tag, or a row's release or
+machine type), the command prints each problem and no records.
 
 Usage: python -m features.tools.coverage [REPO_ROOT]
            [--distro-info-csv PATH]
@@ -42,20 +42,15 @@ from features.tools.suite.releases import (
     UbuntuReleasesError,
     load_ubuntu_releases,
 )
-from features.tools.targets import (
-    ApplicabilityDataError,
-    TargetApplicability,
-    UnknownMachineTypeError,
-    UnknownReleaseError,
-)
+from features.tools.targets import ApplicabilityDataError, TargetApplicability
 
 TARGETS_PATH = "features/targets.yaml"
 
 
 @dataclass(frozen=True)
 class CoverageRecord:
-    """What one parameter group runs today and what its coverage tags say it
-    should cover.
+    """What one parameter group lists for test cases and what its coverage tags
+    state that it should cover.
     """
 
     feature_path: str
@@ -80,20 +75,26 @@ class _InputError(Exception):
 def build_records(
     suite: Suite, decoded: DecodeResult, releases: UbuntuReleases
 ) -> List[CoverageRecord]:
-    """Build one record per decoded parameter group, ordered by source position.
+    """Build one record per parameter group.
 
-    Every release in the suite must be known to `releases`.
+    Records are ordered by feature path, then scenario, then group position.
+    Every group must have a coverage declaration and every release in the suite
+    must be known to `releases`.
     """
     declarations = {g.source: g for g in decoded.groups}
     records = []
     for feature in suite.features:
         for scenario in feature.scenarios:
             for group in scenario.parameter_groups:
-                coverage = declarations.get(group.source)
-                if coverage is not None:
-                    records.append(
-                        _record(feature, scenario, group, coverage, releases)
+                records.append(
+                    _record(
+                        feature,
+                        scenario,
+                        group,
+                        declarations[group.source],
+                        releases,
                     )
+                )
     return records
 
 
@@ -129,7 +130,7 @@ def check_targets(
     """Report each row whose release or machine type is not in distro-info or
     targets.yaml.
 
-    A release that no machine type offers counts as unknown.
+    A release that no machine type offers is considered unknown.
     """
     problems = []
     for feature in suite.features:
@@ -146,14 +147,10 @@ def _check_case(
     release = case.target.release
     machine_type = case.target.machine_type
     messages = []
-    try:
-        applicability.is_applicable(release, machine_type)  # False is fine
-    except UnknownMachineTypeError:
+    if machine_type not in applicability.machine_types:
         messages.append(
             "machine type {!r} is not in {}".format(machine_type, TARGETS_PATH)
         )
-    except UnknownReleaseError:
-        pass  # reported below, whether or not the machine type is known
     if releases.line_of(release) is None:
         messages.append(
             "release {!r} is not a known Ubuntu release".format(release)
@@ -217,9 +214,10 @@ def _sorted_diagnostics(diagnostics: List[Diagnostic]) -> List[str]:
 
 
 def _json_default(value: Any) -> Any:
-    """JSON serializer hook for any non-JSON-native types.
+    """Serialize what json cannot: dataclasses, enums, dates and sets.
 
-    Sets are represented as sorted lists."""
+    Sets become sorted lists so that the output is the same on every run.
+    """
     if dataclasses.is_dataclass(value) and not isinstance(value, type):
         return dataclasses.asdict(value)
     if isinstance(value, enum.Enum):
@@ -242,7 +240,7 @@ def records_to_json(records: List[CoverageRecord]) -> str:
 def _fail(problems: List[str]) -> int:
     for problem in problems:
         print(problem)
-    print("{} problems found".format(len(problems)), file=sys.stderr)
+    print("{} problem(s) found".format(len(problems)), file=sys.stderr)
     return 1
 
 
@@ -257,7 +255,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         default=DEFAULT_DISTRO_INFO_PATH,
         help="distro-info ubuntu.csv (default: %(default)s)",
     )
-    args = parser.parse_args(sys.argv[1:] if argv is None else argv)
+    args = parser.parse_args(argv)
 
     try:
         releases, applicability = _load_inputs(

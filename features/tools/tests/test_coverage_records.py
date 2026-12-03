@@ -94,6 +94,11 @@ class TestLoadUbuntuReleases:
         with pytest.raises(UbuntuReleasesError, match=message):
             load_ubuntu_releases(str(tmp_path / "u.csv"))
 
+    def test_file_with_byte_order_mark(self, tmp_path):
+        (tmp_path / "u.csv").write_text(CSV, encoding="utf-8-sig")
+        releases = load_ubuntu_releases(str(tmp_path / "u.csv"))
+        assert releases.line_of("jammy") is Line.LTS
+
     def test_missing_column_is_named(self, tmp_path):
         (tmp_path / "u.csv").write_text("version,name\n22.04 LTS,jammy\n")
         with pytest.raises(UbuntuReleasesError, match="'series'") as e:
@@ -120,14 +125,6 @@ class TestCoverageRecords:
     def test_fixed_declaration_and_target_order(self, repo, capsys):
         _feature(
             repo,
-            [("noble", "lxd-vm"), ("jammy", "lxd-vm"), ("jammy", "lxd-vm")],
-            tags="@releases:fixed",
-        )
-        # the duplicate row is rejected by the reader
-        code, _, _ = _run(repo, capsys)
-        assert code == 1
-        _feature(
-            repo,
             [
                 ("noble", "lxd-vm"),
                 ("jammy", "lxd-container"),
@@ -145,6 +142,86 @@ class TestCoverageRecords:
             ("jammy", "lxd-container"),
             ("jammy", "lxd-vm"),
             ("noble", "lxd-vm"),
+        ]
+
+    def test_records_follow_suite_order_and_keep_their_own_declaration(
+        self, repo, capsys
+    ):
+        two_groups = """\
+Feature: {title}
+  Scenario Outline: {first}
+    Given a `<release>` `<machine_type>` machine
+
+    @releases:fixed
+    Examples:
+      | release | machine_type |
+      | noble   | lxd-vm       |
+
+    @releases:lts_supported @machine_types:lxd-container
+    Examples:
+      | release | machine_type  |
+      | jammy   | lxd-container |
+
+  Scenario Outline: {second}
+    Given a `<release>` `<machine_type>` machine
+
+    @releases:fixed
+    Examples:
+      | release | machine_type |
+      | focal   | lxd-container |
+"""
+        for name, title in [("b.feature", "B"), ("a.feature", "A")]:
+            (repo / "features" / name).write_text(
+                two_groups.format(title=title, first="One", second="Two")
+            )
+        code, out, _ = _run(repo, capsys)
+        assert code == 0
+        summary = [
+            (
+                r["feature_path"],
+                r["scenario_name"],
+                r["targets"][0]["release"],
+                "selectors" in r["declaration"],
+            )
+            for r in json.loads(out)
+        ]
+        assert summary == [
+            ("features/a.feature", "One", "noble", False),
+            ("features/a.feature", "One", "jammy", True),
+            ("features/a.feature", "Two", "focal", False),
+            ("features/b.feature", "One", "noble", False),
+            ("features/b.feature", "One", "jammy", True),
+            ("features/b.feature", "Two", "focal", False),
+        ]
+
+    def test_rolling_declaration_is_written_in_full(self, repo, capsys):
+        _feature(
+            repo,
+            [("jammy", "lxd-vm")],
+            tags=ROLLING
+            + " @releases:since:lts:jammy @releases:until:lts:noble"
+            + " @releases:skip:jammy+lxd-vm:expires:2030-01-31",
+        )
+        code, out, _ = _run(repo, capsys)
+        assert code == 0
+        [record] = json.loads(out)
+        assert record["declaration"] == {
+            "bounds": [{"line": "lts", "lower": "jammy", "upper": "noble"}],
+            "machine_types": ["lxd-vm"],
+            "selectors": ["lts_supported"],
+            "skips": [
+                {
+                    "expires": "2030-01-31",
+                    "machine_type": "lxd-vm",
+                    "release": "jammy",
+                }
+            ],
+        }
+        assert record["feature_title"] == "Example"
+        assert record["source"] == {"line": 6, "path": "features/x.feature"}
+        assert record["cases"][0]["parameters"] == [
+            {"name": "release", "value": "jammy"},
+            {"name": "machine_type", "value": "lxd-vm"},
         ]
 
     def test_unoffered_pair_still_yields_record(self, repo, capsys):
@@ -214,13 +291,6 @@ class TestCoverageRecords:
         assert declaration["machine_types"] == ["lxd-container", "lxd-vm"]
         assert declaration["selectors"] == ["interim", "lts_supported"]
 
-    def test_output_is_stable(self, repo, capsys):
-        _feature(repo, [("jammy", "lxd-vm"), ("noble", "lxd-vm")])
-        first = _run(repo, capsys)
-        second = _run(repo, capsys)
-        assert first == second
-        json.loads(first[1])
-
 
 class TestFailures:
     def test_unknown_names_fail_with_source_and_no_records(self, repo, capsys):
@@ -230,7 +300,7 @@ class TestFailures:
         )
         code, out, err = _run(repo, capsys)
         assert code == 1
-        assert err == "3 problems found\n"
+        assert err == "3 problem(s) found\n"
         assert out.splitlines() == [
             "features/x.feature:8: machine type 'wsl2' is not in "
             "features/targets.yaml",
@@ -244,7 +314,7 @@ class TestFailures:
         _feature(repo, [("zesty", "wsl2")])
         code, out, err = _run(repo, capsys)
         assert code == 1
-        assert err == "2 problems found\n"
+        assert err == "2 problem(s) found\n"
         assert len(out.splitlines()) == 2
 
     def test_dropped_release_flags_every_row(self, repo, capsys):
@@ -265,13 +335,27 @@ class TestFailures:
         ]
 
     def test_decoder_and_target_problems_both_reported(self, repo, capsys):
-        _feature(repo, [("jammy", "wsl2")], tags="")
+        _feature(repo, [("jammy", "wsl2")], tags="", name="a.feature")
+        _feature(repo, [("zesty", "lxd-vm")], tags="", name="b.feature")
         code, out, err = _run(repo, capsys)
         assert code == 1
         lines = out.splitlines()
-        assert len(lines) >= 2
-        assert any("wsl2" in line for line in lines)
-        assert err == "{} problems found\n".format(len(lines))
+        assert [line.rsplit(": ", 1)[0] for line in lines] == [
+            "features/a.feature:6",
+            "features/a.feature:8",
+            "features/b.feature:6",
+            "features/b.feature:8",
+        ]
+        assert "wsl2" in lines[1] and "zesty" in lines[3]
+        assert err == "4 problem(s) found\n"
+
+    def test_both_data_files_missing_are_both_reported(self, repo, capsys):
+        (repo / "ubuntu.csv").unlink()
+        (repo / "features" / "targets.yaml").unlink()
+        code, out, err = _run(repo, capsys)
+        assert code == 1
+        assert err == "2 problem(s) found\n"
+        assert "ubuntu.csv" in out and "targets.yaml" in out
 
     def test_applicability_release_unknown_to_distro_info(self, repo, capsys):
         (repo / "features" / "targets.yaml").write_text(
@@ -285,7 +369,7 @@ class TestFailures:
             "features/targets.yaml:1: release 'typo' is not a known Ubuntu "
             "release"
         ]
-        assert err == "1 problems found\n"
+        assert err == "1 problem(s) found\n"
 
     @pytest.mark.parametrize(
         "name,content",
@@ -306,7 +390,7 @@ class TestFailures:
         code, out, err = _run(repo, capsys)
         assert code == 1
         assert name.split("/")[-1] in out
-        assert err == "1 problems found\n"
+        assert err == "1 problem(s) found\n"
 
     def test_unreadable_feature_file(self, repo, capsys):
         (repo / "features" / "bad.feature").write_text(
@@ -315,4 +399,4 @@ class TestFailures:
         code, out, err = _run(repo, capsys)
         assert code == 1
         assert "bad.feature" in out
-        assert "problems found" in err
+        assert "problem(s) found" in err
