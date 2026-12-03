@@ -19,8 +19,37 @@ and all other child profiles, are unchanged. As with the `cloud_id` and
 `detect_virt` precedents, the fix is verified by CPC on affected images rather
 than by unit tests.
 
-## CPC Reproduction and verification (Pending)
+## Reproduction
 
-CPC must provide the affected image, architecture, pipeline configuration,
-and exact reproduction steps in the Launchpad bug.
-CPC will confirm verification of the fix as well.
+1. Find the latest Ubuntu Pro server AMI (replace `noble-24.04` with `resolute-26.04` for Resolute):
+   ```sh
+   aws ec2 describe-images --owners 099720109477 \
+     --filters 'Name=name,Values=ubuntu-pro-server/images/*ubuntu-noble-24.04-amd64-pro-server-*' \
+     --query 'sort_by(Images,&CreationDate)[-1].[ImageId,Name]' --output text
+   ```
+2. Launch an instance from the AMI and SSH in:
+   ```sh
+   aws ec2 run-instances --image-id <ami> --instance-type t3.small \
+     --key-name <key> --security-group-ids <sg>
+   ssh -i <key>.pem ubuntu@<ip>
+   ```
+3. Check the boot journal for the denial:
+   ```sh
+   sudo journalctl -b --no-pager | grep 'apparmor="DENIED"' | grep 'ubuntu_pro_esm_cache//ps'
+   ```
+   Without the fix, a `capname="perfmon"` denial is shown.
+
+## Verification
+
+1. Install a build containing this fix on the instance:
+   ```sh
+   sudo apt install ./ubuntu-pro-client_*.deb ./ubuntu-advantage-tools_*.deb
+   ```
+2. Re-run first boot:
+   ```sh
+   sudo pro detach --assume-yes && sudo cloud-init clean --logs --reboot
+   ```
+3. After the reboot, re-run the `journalctl` check from step 3 above. No `ps` denials should be shown.
+   ```sh
+   sudo journalctl -b --no-pager | grep 'apparmor="DENIED"' | grep 'ubuntu_pro_esm_cache//ps'
+   ```
