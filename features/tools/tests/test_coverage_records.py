@@ -87,6 +87,7 @@ class TestLoadUbuntuReleases:
         [
             ("version,series\n", "no releases"),
             ("version,series\n22.04 LTS,\n", "empty 'series'"),
+            ("version,series\n,jammy\n", "line 2: empty 'version'"),
         ],
     )
     def test_unusable_rows(self, tmp_path, content, message):

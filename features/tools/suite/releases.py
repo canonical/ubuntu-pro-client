@@ -48,8 +48,8 @@ _REQUIRED_COLUMNS = ("version", "series")
 class UbuntuReleasesError(ValueError):
     """Raised when ubuntu.csv cannot give a list of releases.
 
-    The file is missing, unreadable, lacks a required column, or lists no
-    releases.
+    The file is missing, unreadable, lacks a required column, has a row with
+    an empty `series` or `version`, or lists no releases.
     """
 
 
@@ -83,7 +83,14 @@ def load_ubuntu_releases(
                             path, reader.line_num
                         )
                     )
-                is_lts = "LTS" in (row["version"] or "")
+                version = (row["version"] or "").strip()
+                if not version:
+                    raise UbuntuReleasesError(
+                        "{}: line {}: empty 'version' value".format(
+                            path, reader.line_num
+                        )
+                    )
+                is_lts = "LTS" in version
                 releases.append(
                     Release(series, Line.LTS if is_lts else Line.INTERIM)
                 )
