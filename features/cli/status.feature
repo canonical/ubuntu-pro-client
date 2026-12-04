@@ -423,7 +423,7 @@ Feature: CLI status command
       | xenial  | lxd-container |
 
   @uses.config.contract_token @arm64
-  Scenario Outline: Attached status in a ubuntu machine
+  Scenario Outline: Attached status in a ubuntu machine (focal wsl)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I attach `contract_token` with sudo
     And I verify root and non-root `pro status` calls have the same output
@@ -744,7 +744,7 @@ Feature: CLI status command
       | xenial  | lxd-container |
 
   @arm64
-  Scenario Outline: Unattached status in a ubuntu machine
+  Scenario Outline: Unattached status in a ubuntu machine (bionic)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I verify root and non-root `pro status` calls have the same output
     And I run `pro status` as non-root
@@ -825,7 +825,7 @@ Feature: CLI status command
       | release | machine_type  |
       | bionic  | lxd-container |
 
-  Scenario Outline: Unattached status in a ubuntu machine
+  Scenario Outline: Unattached status in a ubuntu machine (focal)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I verify root and non-root `pro status` calls have the same output
     When I run `pro status` as non-root
@@ -902,7 +902,7 @@ Feature: CLI status command
       | release | machine_type  |
       | focal   | lxd-container |
 
-  Scenario Outline: Unattached status in a ubuntu machine
+  Scenario Outline: Unattached status in a ubuntu machine (jammy)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I verify root and non-root `pro status` calls have the same output
     And I run `pro status` as non-root
@@ -979,7 +979,7 @@ Feature: CLI status command
       | release | machine_type  |
       | jammy   | lxd-container |
 
-  Scenario Outline: Unattached status in a ubuntu machine
+  Scenario Outline: Unattached status in a ubuntu machine (noble)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I verify root and non-root `pro status` calls have the same output
     And I run `pro status` as non-root
@@ -1173,7 +1173,7 @@ Feature: CLI status command
       | xenial  | lxd-container |
 
   @uses.config.contract_token
-  Scenario Outline: Simulate status in a ubuntu machine
+  Scenario Outline: Simulate status in a ubuntu machine (bionic)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I do a preflight check for `contract_token` without the all flag
     Then stdout matches regexp:
@@ -1216,7 +1216,7 @@ Feature: CLI status command
       | bionic  | lxd-container |
 
   @uses.config.contract_token
-  Scenario Outline: Simulate status in a ubuntu machine
+  Scenario Outline: Simulate status in a ubuntu machine (focal)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I do a preflight check for `contract_token` without the all flag
     Then stdout matches regexp:
@@ -1257,7 +1257,7 @@ Feature: CLI status command
       | focal   | lxd-container |
 
   @uses.config.contract_token
-  Scenario Outline: Simulate status in a ubuntu machine
+  Scenario Outline: Simulate status in a ubuntu machine (jammy)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I do a preflight check for `contract_token` without the all flag
     Then stdout matches regexp:
@@ -1298,7 +1298,7 @@ Feature: CLI status command
       | jammy   | lxd-container |
 
   @uses.config.contract_token
-  Scenario Outline: Simulate status in a ubuntu machine
+  Scenario Outline: Simulate status in a ubuntu machine (noble)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I do a preflight check for `contract_token` without the all flag
     Then stdout matches regexp:
@@ -1389,7 +1389,7 @@ Feature: CLI status command
       | xenial  | lxd-container |
 
   @uses.config.contract_token_staging_expired
-  Scenario Outline: Simulate status with expired token in a ubuntu machine
+  Scenario Outline: Simulate status with expired token in a ubuntu machine (bionic)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I run `sed -i 's/contracts.can/contracts.staging.can/' /etc/ubuntu-advantage/uaclient.conf` with sudo
     And I verify that a preflight check for `contract_token_staging_expired` formatted as json exits 1
@@ -1437,7 +1437,7 @@ Feature: CLI status command
       | bionic  | lxd-container |
 
   @uses.config.contract_token_staging_expired
-  Scenario Outline: Simulate status with expired token in a ubuntu machine
+  Scenario Outline: Simulate status with expired token in a ubuntu machine (focal)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I run `sed -i 's/contracts.can/contracts.staging.can/' /etc/ubuntu-advantage/uaclient.conf` with sudo
     And I verify that a preflight check for `contract_token_staging_expired` formatted as json exits 1
@@ -1483,7 +1483,7 @@ Feature: CLI status command
       | focal   | lxd-container |
 
   @uses.config.contract_token_staging_expired
-  Scenario Outline: Simulate status with expired token in a ubuntu machine
+  Scenario Outline: Simulate status with expired token in a ubuntu machine (jammy)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I run `sed -i 's/contracts.can/contracts.staging.can/' /etc/ubuntu-advantage/uaclient.conf` with sudo
     And I verify that a preflight check for `contract_token_staging_expired` formatted as json exits 1

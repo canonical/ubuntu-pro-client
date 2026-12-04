@@ -181,7 +181,7 @@ Feature: Fix plan API endpoints
       | noble    | lxd-container |
       | resolute | lxd-container |
 
-  Scenario Outline: Fix command on an unattached machine
+  Scenario Outline: Fix command on an unattached machine (focal)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I run `pro api u.pro.security.fix.cve.plan.v1 --data '{"cves": ["CVE-2020-28196"]}'` as non-root
     Then stdout is a json matching the `api_response` schema
@@ -765,7 +765,7 @@ Feature: Fix plan API endpoints
       | release | machine_type  |
       | focal   | lxd-container |
 
-  Scenario Outline: Fix command on an unattached machine
+  Scenario Outline: Fix command on an unattached machine (xenial)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I apt update
     And I run `pro api u.pro.security.fix.cve.plan.v1 --data '{"cves": ["CVE-2020-15180"]}'` as non-root
@@ -1907,7 +1907,7 @@ Feature: Fix plan API endpoints
       | release | machine_type  |
       | xenial  | lxd-container |
 
-  Scenario Outline: Fix command on an unattached machine
+  Scenario Outline: Fix command on an unattached machine (bionic)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I run `pro api u.pro.security.fix.cve.plan.v1 --data '{"cves": ["CVE-2020-28196"]}'` as non-root
     Then stdout is a json matching the `api_response` schema
@@ -2988,7 +2988,7 @@ Feature: Fix plan API endpoints
       | release | machine_type  |
       | bionic  | lxd-container |
 
-  Scenario Outline: Fix command on an unattached machine
+  Scenario Outline: Fix command on an unattached machine (questing and newer)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I run `pro api u.pro.security.fix.cve.plan.v1 --data '{"cves": ["CVE-2022-40982"]}'` as non-root
     Then stdout is a json matching the `api_response` schema

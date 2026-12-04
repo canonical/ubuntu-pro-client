@@ -228,7 +228,7 @@ Feature: Ua fix command behaviour
       | focal   | wsl           |
 
   @uses.config.contract_token
-  Scenario Outline: Fix command on an unattached machine
+  Scenario Outline: Fix command on an unattached machine (xenial)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I verify that running `pro fix CVE-1800-123456` `as non-root` exits `1`
     Then I will see the following on stderr:
@@ -616,7 +616,7 @@ Feature: Ua fix command behaviour
       | xenial  | lxd-container |
       | xenial  | lxd-vm        |
 
-  Scenario Outline: Fix command on an unattached machine
+  Scenario Outline: Fix command on an unattached machine (bionic and focal)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I verify that running `pro fix CVE-1800-123456` `as non-root` exits `1`
     Then I will see the following on stderr:
@@ -975,7 +975,7 @@ Feature: Ua fix command behaviour
       | release | machine_type |
       | focal   | wsl          |
 
-  Scenario Outline: Fix command on an unattached machine
+  Scenario Outline: Fix command on an unattached machine (resolute)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I verify that running `pro fix CVE-1800-123456` `as non-root` exits `1`
     Then I will see the following on stderr:
@@ -1147,7 +1147,7 @@ Feature: Ua fix command behaviour
       | release  | machine_type  |
       | resolute | lxd-container |
 
-  Scenario Outline: Fix command on a machine without security/updates source lists
+  Scenario Outline: Fix command on a machine without security/updates source lists (resolute)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I run `sed -i 's/ resolute-updates//' /etc/apt/sources.list.d/ubuntu.sources` with sudo
     And I run `sed -i '1,/^Signed-By:/!d' /etc/apt/sources.list.d/ubuntu.sources` with sudo
