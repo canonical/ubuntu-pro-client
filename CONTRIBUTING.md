@@ -38,9 +38,11 @@ full tutorial:
 * [Troubleshoot security confinement](dev-docs/how-to/troubleshoot_security_confinement.md)
 * [Troubleshoot APT news security confinement](dev-docs/how-to/troubleshoot_apt_news_security_confinement.md)
 * [Set up a Windows machine for WSL testing](dev-docs/how-to/wsl_testing_setup.md)
+* [Maintain the target list](dev-docs/how-to/maintain_targets.md)
 * [Run unit tests](dev-docs/how-to/unit_testing.md)
 * [Run integration tests](dev-docs/how-to/integration_testing.md)
 * [Run dep8 tests](dev-docs/how-to/run_dep8_tests.md)
+* [Move a Legacy Ubuntu release off `main`](dev-docs/how-to/move_a_legacy_release_off_main.md)
 
 ## Reference
 
@@ -49,6 +51,7 @@ full tutorial:
 
 ## Explanation
 
+* [Ubuntu release and branch policy](dev-docs/explanation/release_and_branch_policy.md)
 * [PR review policy](dev-docs/explanation/pr_review_policy.md)
 * [Early review sign-off](dev-docs/explanation/early_review_signoff.md)
 * [Translations](dev-docs/explanation/translations.md)
