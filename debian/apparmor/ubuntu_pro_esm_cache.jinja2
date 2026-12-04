@@ -99,6 +99,11 @@ profile ubuntu_pro_esm_cache flags=(attach_disconnected) {
     include <abstractions/nameservice>
 
     capability sys_ptrace,
+    # LP: #2148706
+    # Include perfmon only for noble+; avoid changing releases that don't report the bug.
+{% if ubuntu_codename not in ["xenial", "bionic", "focal", "jammy"] %}
+    capability perfmon,
+{% endif %}
 
     # GH: #3079
     capability dac_read_search,
