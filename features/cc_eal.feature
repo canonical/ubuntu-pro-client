@@ -48,7 +48,7 @@ Feature: Enable cc-eal on Ubuntu
       | xenial  | lxd-container |
       | bionic  | lxd-container |
 
-  Scenario Outline: Attached enable Common Criteria service in an ubuntu lxd container
+  Scenario Outline: Attached enable Common Criteria service in an ubuntu lxd container (unsupported releases)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I attach `contract_token` with sudo
     Then I verify that running `pro enable cc-eal` `as non-root` exits `1`

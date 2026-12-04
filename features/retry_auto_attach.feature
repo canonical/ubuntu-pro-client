@@ -130,7 +130,7 @@ Feature: auto-attach retries periodically on failures
       | resolute | azure.generic |
       | resolute | gcp.generic   |
 
-  Scenario Outline: auto-attach retries for a month and updates status
+  Scenario Outline: auto-attach retries for a month and updates status (aws.generic)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I change contract to staging with sudo
     And I create the file `/run/ubuntu-advantage/flags/auto-attach-failed` with the following:

@@ -33,7 +33,7 @@ Feature: ESM Resource Specificities
       | focal   | lxd-container |
       | jammy   | lxd-container |
 
-  Scenario Outline: enable esm in a machine with -updates disabled
+  Scenario Outline: enable esm in a machine with -updates disabled (ubuntu.sources)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I attach `contract_token` with sudo and options `--no-auto-enable`
     And I replace `<release>-updates` in `/etc/apt/sources.list.d/ubuntu.sources` with ` `
