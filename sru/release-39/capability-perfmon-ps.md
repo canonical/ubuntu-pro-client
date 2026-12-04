@@ -27,13 +27,22 @@ than by unit tests.
      --filters 'Name=name,Values=ubuntu-pro-server/images/*ubuntu-noble-24.04-amd64-pro-server-*' \
      --query 'sort_by(Images,&CreationDate)[-1].[ImageId,Name]' --output text
    ```
-2. Launch an instance from the AMI and SSH in:
+2. Create a key pair and a security group that allows SSH from your IP:
+   ```sh
+   aws ec2 create-key-pair --key-name pro-sru --query KeyMaterial --output text > pro-sru.pem
+   chmod 600 pro-sru.pem
+   SG=$(aws ec2 create-security-group --group-name pro-sru-tmp \
+     --description "temp ssh for pro sru test" --query GroupId --output text)
+   aws ec2 authorize-security-group-ingress --group-id $SG --protocol tcp --port 22 \
+     --cidr $(curl -s https://checkip.amazonaws.com)/32
+   ```
+3. Launch an instance from the AMI and SSH in:
    ```sh
    aws ec2 run-instances --image-id <ami> --instance-type t3.small \
-     --key-name <key> --security-group-ids <sg>
-   ssh -i <key>.pem ubuntu@<ip>
+     --key-name pro-sru --security-group-ids $SG
+   ssh -i pro-sru.pem ubuntu@<ip>
    ```
-3. Check the boot journal for the denial:
+4. Check the boot journal for the denial:
    ```sh
    sudo journalctl -b --no-pager | grep 'apparmor="DENIED"' | grep 'ubuntu_pro_esm_cache//ps'
    ```
@@ -49,7 +58,7 @@ than by unit tests.
    ```sh
    sudo pro detach --assume-yes && sudo cloud-init clean --logs --reboot
    ```
-3. After the reboot, re-run the `journalctl` check from step 3 above. No `ps` denials should be shown.
+3. After the reboot, re-run the `journalctl` check from step 4 above. No `ps` denials should be shown.
    ```sh
    sudo journalctl -b --no-pager | grep 'apparmor="DENIED"' | grep 'ubuntu_pro_esm_cache//ps'
    ```
