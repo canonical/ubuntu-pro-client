@@ -137,7 +137,16 @@ jobs:
           sh -c 'printf "%s\n" "$SSH_PRIVATE_KEY" > ~/.ssh/cloudinit_id_rsa'
           sh -c 'printf "%s\n" "$SSH_PUBLIC_KEY" > ~/.ssh/cloudinit_id_rsa.pub'
 
-          sg lxd -c "tox -e behave -- -D machine_types=${{ matrix.platform }} -D releases=${{ matrix.release }} --tags=-slow --tags=-upgrade --tags=-no_gh --tags=-vpn"
+          sg lxd -c "python3 -m features.tools.behave_rerun --results ${{ runner.temp }}/artifacts/behave-rerun-${{ matrix.platform }}-${{ matrix.release }}.json tox -e behave -- -D machine_types=${{ matrix.platform }} -D releases=${{ matrix.release }} --tags=-slow --tags=-upgrade --tags=-no_gh --tags=-vpn"
+      - name: Annotate flaky scenarios
+        if: ${{ !cancelled() }}
+        env:
+          RESULTS: '${{ runner.temp }}/artifacts/behave-rerun-${{ matrix.platform }}-${{ matrix.release }}.json'
+        run: |
+          # The file is missing only when the Behave step failed before
+          # running behave, and that step already reports the failure.
+          [ -f "$RESULTS" ] || exit 0
+          python3 -m features.tools.behave_rerun.github "$RESULTS"
       - name: Archive test artifacts
         if: always()
         uses: actions/upload-artifact@v4
