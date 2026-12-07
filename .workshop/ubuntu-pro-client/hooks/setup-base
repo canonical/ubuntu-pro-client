@@ -1,6 +1,7 @@
-# Runs as root before /project is mounted. devscripts and equivs provide
-# mk-build-deps for setup-project, hunspell is for the spellcheck tox env, and
-# python3-dev lets the tools-test tox env build pycloudlib's dependencies.
+# Runs as root before /project is mounted. make runs "make deps" in
+# setup-project, which installs the build dependencies. The rest is what the tox
+# environments need but debian/control doesn't list: hunspell for spellcheck,
+# and python3-dev for tools-test to build pycloudlib's dependencies.
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
-apt-get install -qy --no-install-recommends devscripts equivs hunspell python3-dev
+apt-get install -qy --no-install-recommends make hunspell python3-dev

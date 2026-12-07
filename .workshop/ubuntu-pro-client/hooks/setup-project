@@ -1,6 +1,7 @@
 # Runs as the workshop user in /project, which setup-base can't see.
 
-# The package build dependencies, listed in debian/control.
+# The package build dependencies, listed in debian/control. make deps also
+# installs mk-build-deps.
 sudo make deps
 
 # tox, the entry point for every check. tox-uv makes it create its
