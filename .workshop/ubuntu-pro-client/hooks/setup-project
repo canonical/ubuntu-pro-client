@@ -1,3 +1,8 @@
-# Install the package build dependencies. mk-build-deps leaves .buildinfo and
-# .changes files in the working directory, so run it outside the checkout.
-(cd "$(mktemp -d)" && sudo make -f /project/Makefile deps)
+# Runs as the workshop user in /project, which setup-base can't see.
+
+# The package build dependencies, listed in debian/control.
+sudo make deps
+
+# tox, the entry point for every check. tox-uv makes it create its
+# environments with uv.
+uv tool install tox --with tox-uv

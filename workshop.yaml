@@ -22,12 +22,13 @@ sdks:
 actions:
   # Arguments go to pytest. Without arguments, tox runs its default coverage
   # command, which a bare "--" would replace.
-  test: uv run tox -e test ${1:+-- "$@"}
-  # The formatting and style checks that CI runs.
-  lint: uv run tox -e black,isort,flake8 "$@"
-  typecheck: uv run tox -e mypy "$@"
+  test: tox -e test ${1:+-- "$@"}
+  # The formatting, style and minimum Python version checks that CI runs.
+  lint: tox -e black,isort,flake8,vermin "$@"
+  typecheck: tox -e mypy "$@"
   # Rewrite the files that lint checks with black and isort.
-  format: uv run tox -e format "$@"
-  # Print misspelled words in user-facing messages, as CI does.
-  spellcheck: hunspell -p tools/spellcheck-allowed-words.txt -l uaclient/messages/__init__.py
+  format: tox -e format "$@"
+  spellcheck: tox -e spellcheck "$@"
+  # Every check that CI runs on a pull request, except the integration tests.
+  check: tox -e black,isort,flake8,mypy,vermin,spellcheck,test,tools-test && python3 tools/check-versions-are-consistent.py
   copilot: copilot "$@"

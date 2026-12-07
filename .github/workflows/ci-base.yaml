@@ -32,10 +32,7 @@ jobs:
       - name: Version Consistency
         run: python3 ./tools/check-versions-are-consistent.py
       - name: Spellcheck messages
-        run: |
-          hunspell -p ./tools/spellcheck-allowed-words.txt -L ./uaclient/messages/__init__.py
-          hunspell -p ./tools/spellcheck-allowed-words.txt -l ./uaclient/messages/__init__.py
-          [ $(hunspell -p ./tools/spellcheck-allowed-words.txt -l ./uaclient/messages/__init__.py | wc -c) = "0" ]
+        run: tox -e spellcheck
   unit-tests:
     name: Unit Tests
     runs-on: ubuntu-22.04

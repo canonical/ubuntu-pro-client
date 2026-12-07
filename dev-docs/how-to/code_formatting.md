@@ -7,7 +7,7 @@ that your code is blackened and isorted, or it will be rejected by CI.
 
 ## Using Workshop (recommended)
 
-If you have [Canonical Workshop](https://canonical-workshop.readthedocs-hosted.com/)
+If you have [Canonical Workshop](https://ubuntu.com/workshop/docs/)
 installed, format the codebase with:
 
 ```shell
