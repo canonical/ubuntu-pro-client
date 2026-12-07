@@ -25,4 +25,4 @@ class TestMain:
         assert main([str(tmp_path)]) == 1
         captured = capsys.readouterr()
         assert captured.out.startswith("features/a.feature:2: ")
-        assert captured.err == "1 problems found\n"
+        assert captured.err == "1 problem(s) found\n"

@@ -17,7 +17,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     except SuiteReadError as e:
         for diagnostic in e.diagnostics:
             print(diagnostic)
-        print("{} problems found".format(len(e.diagnostics)), file=sys.stderr)
+        count = len(e.diagnostics)
+        print("{} problem(s) found".format(count), file=sys.stderr)
         return 1
     print("{} features OK".format(len(suite.features)))
     return 0
