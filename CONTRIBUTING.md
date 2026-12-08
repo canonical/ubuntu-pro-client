@@ -20,7 +20,8 @@ workshop run test
 ```
 
 Workshop installs the build dependencies and Python tooling, and exposes the
-CI checks as `workshop run <ACTION>`.
+CI checks as `workshop run <ACTION>`. Run `workshop actions` to see the full
+list.
 
 If you prefer a manual setup, or need to run the integration tests, follow the
 full tutorial:

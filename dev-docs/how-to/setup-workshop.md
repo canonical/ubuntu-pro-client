@@ -33,15 +33,17 @@ workshop launch
 
 This creates an Ubuntu 24.04 LXD container, installs the SDKs listed in
 `workshop.yaml`, the package build dependencies and `tox`, and mounts your
-checkout at `/project`. The first launch takes about five minutes.
+checkout at `/project`.
 
 ## Sign in to GitHub
 
-This step is optional. It lets `gh` use GitHub inside the workshop, for
-example for an AI agent that reads issues and pull requests.
+This step is optional. It enables use of the `gh` CLI inside the workshop.
 
-Store a GitHub personal access token in your host keyring. `secret-tool`
-prompts for the token:
+First, create a GitHub PAT and assign your preferred permissions. Note that
+agents working inside your workshop may have full access to the `gh` CLI, so
+use the smallest set of permissions that is necessary.
+
+Store the PAT in your host keyring. `secret-tool` prompts for the token:
 
 ```bash
 secret-tool store --label="GitHub token for workshops" service github account workshop-agents
