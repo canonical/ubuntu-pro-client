@@ -3,8 +3,7 @@ base: ubuntu@24.04
 sdks:
   - name: system
     slots:
-      # GitHub PAT, read from the host keyring each time gh runs. Secrets never
-      # auto-connect: connect it to the gh-cli SDK's github-token plug with
+      # GitHub PAT. Connect it to the gh-cli SDK's github-token plug with
       # "workshop connect".
       github-token:
         interface: secret
@@ -20,15 +19,11 @@ sdks:
     channel: latest/stable
 
 actions:
-  # Arguments go to pytest. Without arguments, tox runs its default coverage
-  # command, which a bare "--" would replace.
   test: tox -e test ${1:+-- "$@"}
-  # The formatting, style and minimum Python version checks that CI runs.
   lint: tox -e black,isort,flake8,vermin "$@"
   typecheck: tox -e mypy "$@"
-  # Rewrite the files that lint checks with black and isort.
   format: tox -e format "$@"
   spellcheck: tox -e spellcheck "$@"
-  # Every check that CI runs on a pull request, except the integration tests.
+  # Every check that CI runs on a pull request, minus the integration tests.
   check: tox -e black,isort,flake8,mypy,vermin,spellcheck,test,tools-test && python3 tools/check-versions-are-consistent.py
   copilot: copilot "$@"
