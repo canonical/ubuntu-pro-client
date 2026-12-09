@@ -48,5 +48,17 @@ class TestMain:
             "::Failed, then passed on a rerun\n"
         )
 
+    def test_errors_for_scenarios_failing_on_last_attempt(
+        self, tmp_path, capsys
+    ):
+        results = str(tmp_path / "results.json")
+        write_results(results, [Attempt(1, [FIRST]), Attempt(1, [FIRST])])
+
+        assert main([results]) == 0
+        assert capsys.readouterr().out == (
+            "::error file=features/a.feature,line=4,title=Failed scenario"
+            "::Failed on the last attempt\n"
+        )
+
     def test_no_results_file(self):
         assert main([]) == USAGE_EXIT_CODE

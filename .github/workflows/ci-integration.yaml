@@ -138,7 +138,7 @@ jobs:
           sh -c 'printf "%s\n" "$SSH_PUBLIC_KEY" > ~/.ssh/cloudinit_id_rsa.pub'
 
           sg lxd -c "python3 -m features.tools.behave_rerun --results ${{ runner.temp }}/artifacts/behave-rerun-${{ matrix.platform }}-${{ matrix.release }}.json tox -e behave -- -D machine_types=${{ matrix.platform }} -D releases=${{ matrix.release }} --tags=-slow --tags=-upgrade --tags=-no_gh --tags=-vpn"
-      - name: Annotate flaky scenarios
+      - name: Annotate scenarios
         if: ${{ !cancelled() }}
         env:
           RESULTS: '${{ runner.temp }}/artifacts/behave-rerun-${{ matrix.platform }}-${{ matrix.release }}.json'

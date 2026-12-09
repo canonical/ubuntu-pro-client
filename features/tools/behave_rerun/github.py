@@ -2,7 +2,8 @@
 
 Usage: python3 -m features.tools.behave_rerun.github RESULTS_FILE
 
-Prints a warning for each scenario that failed and then passed on a rerun.
+Prints a warning for each scenario that failed and then passed on a rerun,
+and an error for each scenario that still failed on the last attempt.
 """
 
 import sys
@@ -25,10 +26,27 @@ def passed_on_rerun(attempts: List[Attempt]) -> List[str]:
     return passed
 
 
-def _warning(location: str) -> str:
+def still_failing(attempts: List[Attempt]) -> List[str]:
+    """Return the locations that failed on the last attempt."""
+    return attempts[-1].failed if attempts else []
+
+
+def _annotation(level: str, title: str, message: str, location: str) -> str:
     path, _, line = location.rpartition(":")
-    return "::warning file={},line={},title=Flaky scenario::{}".format(
-        path, line, "Failed, then passed on a rerun"
+    return "::{} file={},line={},title={}::{}".format(
+        level, path, line, title, message
+    )
+
+
+def _warning(location: str) -> str:
+    return _annotation(
+        "warning", "Flaky scenario", "Failed, then passed on a rerun", location
+    )
+
+
+def _error(location: str) -> str:
+    return _annotation(
+        "error", "Failed scenario", "Failed on the last attempt", location
     )
 
 
@@ -37,8 +55,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     if len(args) != 1:
         print(__doc__, file=sys.stderr)
         return 2
-    for location in passed_on_rerun(read_results(args[0])):
+    attempts = read_results(args[0])
+    for location in passed_on_rerun(attempts):
         print(_warning(location))
+    for location in still_failing(attempts):
+        print(_error(location))
     return 0
 
 
