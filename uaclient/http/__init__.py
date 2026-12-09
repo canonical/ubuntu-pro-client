@@ -174,13 +174,19 @@ def _readurl_urllib(
 ) -> UnparsedHTTPResponse:
     try:
         resp = request.urlopen(req, timeout=timeout)  # nosec B310
+        body = resp.read()
     except error.HTTPError as e:
+        # 4xx/5xx responses are returned to the caller like any other
         resp = e
+        body = e.read()
     except error.URLError as e:
         LOG.exception(str(e.reason))
         raise exceptions.ConnectivityError(cause=e, url=req.full_url)
-
-    body = resp.read()
+    except (socket.timeout, ConnectionError, http.client.HTTPException) as e:
+        # Timeouts and connection drops after the connection is established
+        # are not wrapped in URLError by urllib
+        LOG.exception(str(e))
+        raise exceptions.ConnectivityError(cause=e, url=req.full_url)
 
     return UnparsedHTTPResponse(
         code=resp.code,

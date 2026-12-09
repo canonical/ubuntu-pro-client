@@ -1,8 +1,23 @@
 from behave import when
 
-from features.steps.files import when_i_create_file_with_content
+from features.steps.files import (
+    when_i_create_file_with_content,
+    when_i_push_file,
+)
 from features.steps.shell import when_i_run_command
 from features.util import SUT
+
+FAULT_SERVER_OPENSSL_CONFIG = """\
+[req]
+distinguished_name = dn
+x509_extensions = ext
+prompt = no
+[dn]
+CN = localhost
+[ext]
+subjectAltName = DNS:localhost
+basicConstraints = critical,CA:TRUE
+"""
 
 
 @when("I disable access to {website}")
@@ -101,4 +116,40 @@ def create_response_overlay(context, endpoint, response_code, error_message):
         context=context,
         file_path="/tmp/response-overlay.json",
         text=text,
+    )
+
+
+@when("I start a `{mode}` TLS server on port `{port}`")
+def start_fault_server(context, mode, port):
+    """Serve `localhost` over TLS and misbehave once a request arrives.
+
+    `mode` is "stall" (never respond) or "drop" (close without responding).
+    The server certificate is trusted by the machine.
+    """
+    when_i_push_file(context, "fault_server.py")
+    when_i_create_file_with_content(
+        context,
+        "/tmp/fault_server_openssl.cnf",
+        text=FAULT_SERVER_OPENSSL_CONFIG,
+    )
+    # Several servers can run at once and share one trusted certificate
+    cert_setup = (
+        "[ -f /tmp/fault_server_cert.pem ] ||"
+        " (openssl req -x509 -newkey rsa:2048 -nodes -days 2"
+        " -config /tmp/fault_server_openssl.cnf"
+        " -keyout /tmp/fault_server_key.pem"
+        " -out /tmp/fault_server_cert.pem &&"
+        " cp /tmp/fault_server_cert.pem"
+        " /usr/local/share/ca-certificates/fault_server.crt &&"
+        " update-ca-certificates)"
+    )
+    when_i_run_command(context, 'sh -c "{}"'.format(cert_setup), "with sudo")
+    when_i_run_command(
+        context,
+        "systemd-run --unit fault-server-{port} python3"
+        " /tmp/fault_server.py /tmp/fault_server_cert.pem"
+        " /tmp/fault_server_key.pem {port} {mode}".format(
+            port=port, mode=mode
+        ),
+        "with sudo",
     )

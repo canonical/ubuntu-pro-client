@@ -1,5 +1,6 @@
 import socket
 import urllib
+from http.client import RemoteDisconnected
 from urllib.parse import urlparse
 
 import mock
@@ -408,6 +409,31 @@ class TestReadurl:
             url, data, headers, method, timeout
         )
         assert expected_urllib_calls == m_readurl_urllib.call_args_list
+
+
+class TestReadurlUrllib:
+    @pytest.mark.parametrize(
+        "exc",
+        (
+            socket.timeout("The read operation timed out"),
+            ConnectionResetError("reset"),
+            RemoteDisconnected("closed"),
+        ),
+    )
+    @mock.patch("urllib.request.urlopen")
+    def test_urlopen_network_errors(self, m_urlopen, exc):
+        m_urlopen.side_effect = exc
+        with pytest.raises(exceptions.ConnectivityError) as e:
+            http._readurl_urllib(
+                urllib.request.Request("https://example.com"), timeout=1
+            )
+        assert "https://example.com" == e.value.url
+
+    @mock.patch("urllib.request.urlopen")
+    def test_body_read_timeout(self, m_urlopen):
+        m_urlopen.return_value.read.side_effect = socket.timeout("timed out")
+        with pytest.raises(exceptions.ConnectivityError):
+            http._readurl_urllib(urllib.request.Request("https://example.com"))
 
 
 class TestShouldUsePycurl:
