@@ -158,7 +158,7 @@ Feature: Pro Client help text
                              packages (experimental)
       """
     When I run `pro enable --help` as non-root
-    Then if `<release>` in `xenial or bionic or focal` I will see the following on stdout:
+    Then if `<release>` in `bionic or focal` I will see the following on stdout:
       """
       usage: pro enable [-h] [--access-only] [--assume-yes] [--auto] [--beta]
                         [--format {cli,json}] [--variant VARIANT]
@@ -186,7 +186,7 @@ Feature: Pro Client help text
         --variant VARIANT    The name of the variant to use when enabling the
                              service
       """
-    Then if `<release>` not in `xenial or bionic or focal` I will see the following on stdout:
+    Then if `<release>` not in `bionic or focal` I will see the following on stdout:
       """
       usage: pro enable [-h] [--access-only] [--assume-yes] [--auto] [--beta]
                         [--format {cli,json}] [--variant VARIANT]
@@ -543,7 +543,6 @@ Feature: Pro Client help text
 
     Examples: ubuntu release
       | release  | machine_type  | options_string     |
-      | xenial   | lxd-container | optional arguments |
       | bionic   | lxd-container | optional arguments |
       | focal    | lxd-container | optional arguments |
       | jammy    | lxd-container | options            |
@@ -594,7 +593,6 @@ Feature: Pro Client help text
     Examples: ubuntu release
       | release  | machine_type  | infra-status |
       | bionic   | lxd-container | enabled      |
-      | xenial   | lxd-container | enabled      |
       | focal    | lxd-container | enabled      |
       | jammy    | lxd-container | enabled      |
       | noble    | lxd-container | enabled      |
@@ -641,7 +639,6 @@ Feature: Pro Client help text
 
     Examples: ubuntu release
       | release  | machine_type  | infra-available |
-      | xenial   | lxd-container | yes             |
       | bionic   | lxd-container | yes             |
       | focal    | lxd-container | yes             |
       | focal    | wsl           | yes             |

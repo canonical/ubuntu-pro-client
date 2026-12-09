@@ -182,7 +182,6 @@ Feature: Fix execute API endpoints
 
     Examples: ubuntu release details
       | release  | machine_type  |
-      | xenial   | lxd-container |
       | bionic   | lxd-container |
       | focal    | lxd-container |
       | jammy    | lxd-container |

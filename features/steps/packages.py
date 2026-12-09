@@ -7,7 +7,7 @@ from features.steps.files import when_i_create_file_with_content
 from features.steps.shell import when_i_retry_run_command, when_i_run_command
 from features.util import SUT
 
-SERIES_NOT_USING_DEB822 = ("xenial", "bionic", "focal", "jammy")
+SERIES_NOT_USING_DEB822 = ("bionic", "focal", "jammy")
 
 
 def write_apt_source(

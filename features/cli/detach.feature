@@ -136,7 +136,6 @@ Feature: CLI detach command
 
     Examples: ubuntu release
       | release  | machine_type  |
-      | xenial   | lxd-container |
       | bionic   | lxd-container |
       | focal    | lxd-container |
       | focal    | wsl           |
@@ -164,7 +163,6 @@ Feature: CLI detach command
       | bionic   | lxd-container |
       | focal    | lxd-container |
       | focal    | wsl           |
-      | xenial   | lxd-container |
       | jammy    | lxd-container |
       | jammy    | wsl           |
       | noble    | lxd-container |

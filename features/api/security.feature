@@ -34,8 +34,8 @@ Feature: API security/security status tests
       """
       oval:com.ubuntu.<release>:def:<oval_def_id>:\s+false
       """
-    # Trigger CVE https://ubuntu.com/security/CVE-2018-10846 with ID 39991000000 in OVAL data (<release> == Xenial $ Bionic)
-    # Trigger CVE https://ubuntu.com/security/CVE-2022-2509 with ID 55501000000 in OVAL data (<release> > Xenial)
+    # Trigger CVE https://ubuntu.com/security/CVE-2018-10846 with ID 39991000000 in OVAL data (<release> == Bionic)
+    # Trigger CVE https://ubuntu.com/security/CVE-2022-2509 with ID 55501000000 in OVAL data (<release> > Bionic)
     When I run shell command `sed -i -E 's/<manifest_pattern>\s+.*/<manifest_pattern> <forced_vulnerable_version>/' manifest` as non-root
     And I run shell command `oscap oval eval --report report.html oci.com.ubuntu.<release>.usn.oval.xml` as non-root
     Then stdout matches regexp:
@@ -60,7 +60,6 @@ Feature: API security/security status tests
 
     Examples: ubuntu release
       | release  | machine_type  | package_name   | manifest_pattern     | forced_vulnerable_version | oval_def_id  |
-      | xenial   | lxd-container | libgnutls30    | libgnutls30:amd64    | 3.4.10-4ubuntu1           | 39991000000  |
       | bionic   | lxd-container | libgnutls30    | libgnutls30:amd64    | 3.5.18-1ubuntu1           | 555010000000 |
       | focal    | lxd-container | libgnutls30    | libgnutls30:amd64    | 3.6.13-2ubuntu1           | 555010000000 |
       | jammy    | lxd-container | libgnutls30    | libgnutls30:amd64    | 3.7.3-4ubuntu1            | 555010000000 |

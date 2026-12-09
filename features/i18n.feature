@@ -226,7 +226,6 @@ Feature: Pro supports multiple languages
       | release  | machine_type  |
       | bionic   | lxd-container |
       | focal    | lxd-container |
-      | xenial   | lxd-container |
       | jammy    | lxd-container |
       | noble    | lxd-container |
       | questing | lxd-container |
@@ -286,7 +285,6 @@ Feature: Pro supports multiple languages
       | release  | machine_type  |
       | bionic   | lxd-container |
       | focal    | lxd-container |
-      | xenial   | lxd-container |
       | jammy    | lxd-container |
       | noble    | lxd-container |
       | questing | lxd-container |

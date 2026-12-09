@@ -21,8 +21,6 @@ Feature: FIPS enablement in cloud based machines
 
     Examples: ubuntu release
       | release | machine_type  | fips-packages                                                                                    |
-      | xenial  | aws.generic   | openssh-server openssh-client strongswan openssh-server-hmac openssh-client-hmac strongswan-hmac |
-      | xenial  | azure.generic | openssh-server openssh-client strongswan openssh-server-hmac openssh-client-hmac strongswan-hmac |
       | bionic  | aws.generic   | openssh-server openssh-client strongswan openssh-server-hmac openssh-client-hmac strongswan-hmac |
       | bionic  | azure.generic | openssh-server openssh-client strongswan openssh-server-hmac openssh-client-hmac strongswan-hmac |
       | bionic  | gcp.generic   | openssh-server openssh-client strongswan openssh-server-hmac openssh-client-hmac strongswan-hmac |
@@ -70,9 +68,6 @@ Feature: FIPS enablement in cloud based machines
 
     Examples: ubuntu release
       | release | machine_type  | fips-name    | fips-service | fips-package      | fips-kernel | fips-apt-source                                                |
-      | xenial  | azure.generic | FIPS         | fips         | ubuntu-fips       | fips        | https://esm.ubuntu.com/fips/ubuntu xenial/main                 |
-      | xenial  | azure.generic | FIPS Updates | fips-updates | ubuntu-fips       | fips        | https://esm.ubuntu.com/fips-updates/ubuntu xenial-updates/main |
-      | xenial  | aws.generic   | FIPS         | fips         | ubuntu-fips       | fips        | https://esm.ubuntu.com/fips/ubuntu xenial/main                 |
       | bionic  | azure.generic | FIPS         | fips         | ubuntu-azure-fips | azure-fips  | https://esm.ubuntu.com/fips/ubuntu bionic/main                 |
       | bionic  | azure.generic | FIPS Updates | fips-updates | ubuntu-azure-fips | azure-fips  | https://esm.ubuntu.com/fips-updates/ubuntu bionic-updates/main |
       | bionic  | aws.generic   | FIPS         | fips         | ubuntu-aws-fips   | aws-fips    | https://esm.ubuntu.com/fips/ubuntu bionic/main                 |
@@ -98,11 +93,7 @@ Feature: FIPS enablement in cloud based machines
     When I run `touch /etc/cloud/cloud-init.disabled` with sudo
     And I reboot the machine
     And I verify that running `cloud-id` `with sudo` exits `<cloud-id-exit>`
-    Then if `<release>` in `xenial` and stderr matches regexp:
-      """
-      <cloud-id-msg>
-      """
-    And if `<release>` in `bionic or focal` and stdout matches regexp:
+    Then if `<release>` in `bionic or focal` and stdout matches regexp:
       """
       <cloud-id-msg>
       """
@@ -141,10 +132,9 @@ Feature: FIPS enablement in cloud based machines
       """
 
     Examples: ubuntu release
-      | release | machine_type | cloud-id-exit | cloud-id-msg                                        |
-      | xenial  | aws.generic  | 1             | File not found '/run/cloud-init/instance-data.json' |
-      | bionic  | aws.generic  | 2             | disabled                                            |
-      | focal   | aws.generic  | 2             | disabled                                            |
+      | release | machine_type | cloud-id-exit | cloud-id-msg |
+      | bionic  | aws.generic  | 2             | disabled     |
+      | focal   | aws.generic  | 2             | disabled     |
 
   Scenario Outline: Attached enable of FIPS in an ubuntu GCP vm
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed

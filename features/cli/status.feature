@@ -72,7 +72,6 @@ Feature: CLI status command
       | release  | machine_type  |
       | bionic   | lxd-container |
       | focal    | lxd-container |
-      | xenial   | lxd-container |
       | jammy    | lxd-container |
       | noble    | lxd-container |
       | questing | lxd-container |
@@ -153,8 +152,6 @@ Feature: CLI status command
 
     Examples: ubuntu release
       | release | machine_type |
-      | xenial  | aws.pro      |
-      | xenial  | azure.pro    |
       | bionic  | aws.pro      |
       | bionic  | azure.pro    |
       | bionic  | gcp.pro      |
@@ -610,7 +607,6 @@ Feature: CLI status command
       | release  | machine_type  |
       | bionic   | lxd-container |
       | focal    | lxd-container |
-      | xenial   | lxd-container |
       | jammy    | lxd-container |
       | noble    | lxd-container |
       | questing | lxd-container |
@@ -1348,7 +1344,6 @@ Feature: CLI status command
 
     Examples: ubuntu release
       | release | machine_type  |
-      | xenial  | lxd-container |
       | bionic  | lxd-container |
       | focal   | lxd-container |
 
@@ -1370,7 +1365,6 @@ Feature: CLI status command
 
     Examples: ubuntu release
       | release  | machine_type  |
-      | xenial   | lxd-container |
       | bionic   | lxd-container |
       | focal    | lxd-container |
       | jammy    | lxd-container |
@@ -1466,7 +1460,6 @@ Feature: CLI status command
 
     Examples: ubuntu release
       | release  | machine_type  |
-      | xenial   | lxd-container |
       | bionic   | lxd-container |
       | focal    | lxd-container |
       | jammy    | lxd-container |

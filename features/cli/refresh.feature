@@ -40,7 +40,6 @@ Feature: CLI refresh command
       | bionic   | lxd-container |
       | focal    | lxd-container |
       | focal    | wsl           |
-      | xenial   | lxd-container |
       | jammy    | lxd-container |
       | jammy    | wsl           |
       | noble    | lxd-container |
@@ -67,7 +66,6 @@ Feature: CLI refresh command
       | bionic   | lxd-container |
       | focal    | lxd-container |
       | focal    | wsl           |
-      | xenial   | lxd-container |
       | jammy    | lxd-container |
       | jammy    | wsl           |
       | noble    | lxd-container |

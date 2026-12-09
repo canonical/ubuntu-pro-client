@@ -68,7 +68,6 @@ Feature: Build docker images with pro services
 
     Examples: ubuntu release
       | release | machine_type | container_release | enable_services | test_package_name | test_package_version |
-      | noble   | lxd-vm       | xenial            | [ esm-infra ]   | curl              | esm                  |
       | noble   | lxd-vm       | bionic            | [ fips ]        | openssl           | fips                 |
       | noble   | lxd-vm       | focal             | [ esm-apps ]    | hello             | esm                  |
 
@@ -114,7 +113,6 @@ Feature: Build docker images with pro services
 
     Examples: ubuntu release
       | release | machine_type | cloud_override | container_release | enable_services | test_package_name | test_package_version | extra_build_args |
-      | jammy   | aws.pro      | aws            | xenial            | [ "esm-infra" ] | curl              | esm                  | --network=host   |
       | jammy   | azure.pro    | azure          | bionic            | [ "fips" ]      | openssl           | fips                 |                  |
       | jammy   | gcp.pro      | gce            | focal             | [ "esm-apps" ]  | hello             | esm                  |                  |
 
@@ -159,6 +157,5 @@ Feature: Build docker images with pro services
 
     Examples: ubuntu release
       | release | machine_type | cloud_override | container_release | enable_service | test_package_name | test_package_version | extra_build_args |
-      | jammy   | aws.pro      | aws            | xenial            | esm-infra      | curl              | esm                  | --network=host   |
       | jammy   | azure.pro    | azure          | bionic            | fips           | openssl           | fips                 |                  |
       | jammy   | gcp.pro      | gce            | focal             | esm-apps       | hello             | esm                  |                  |

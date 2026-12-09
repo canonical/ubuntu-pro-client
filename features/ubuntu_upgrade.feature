@@ -47,7 +47,6 @@ Feature: Upgrade between releases when uaclient is attached
 
     Examples: ubuntu release
       | release | machine_type  | next_release | prompt | devel_release | service1  | service1_status | service2 | service2_status | before_cmd     |
-      | xenial  | lxd-container | bionic       | lts    |               | esm-infra | enabled         | esm-apps | enabled         | true           |
       | bionic  | lxd-container | focal        | lts    |               | esm-infra | enabled         | esm-apps | enabled         | true           |
       | bionic  | lxd-container | focal        | lts    |               | usg       | enabled         | usg      | enabled         | pro enable cis |
       | focal   | lxd-container | jammy        | lts    |               | esm-infra | enabled         | esm-apps | enabled         | true           |
@@ -206,6 +205,5 @@ Feature: Upgrade between releases when uaclient is attached
 
     Examples: ubuntu release
       | release | machine_type  | next_release | onlyseries |
-      | xenial  | lxd-container | bionic       | xenial     |
       | bionic  | lxd-container | focal        | bionic     |
       | focal   | lxd-container | jammy        | focal      |

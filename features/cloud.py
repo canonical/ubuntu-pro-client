@@ -393,7 +393,7 @@ class EC2(Cloud):
         """
         if not image_name:
             if (
-                series in ("xenial", "bionic", "focal")
+                series in ("bionic", "focal")
                 and not machine_type.uses_pro_image
             ):
                 logging.debug(
@@ -404,7 +404,7 @@ class EC2(Cloud):
                 daily = True
 
             include_deprecated = False
-            if series in ("xenial", "bionic", "focal"):
+            if series in ("bionic", "focal"):
                 logging.debug(
                     "including deprecated images for EOSS series on aws"
                 )
@@ -468,7 +468,7 @@ class Azure(Cloud):
         found, we can remove this workaround.
         """
 
-        retired_daily_series = ("xenial", "bionic")
+        retired_daily_series = ("bionic",)
 
         if (
             series in retired_daily_series
@@ -723,10 +723,7 @@ class _LXD(Cloud):
             )
         )
 
-        if self.name == "lxd-virtual-machine" and series == "xenial":
-            config_dict = {"boot.mode": "uefi-nosecureboot"}
-        else:
-            config_dict = {}
+        config_dict = {}
 
         inst = self.api.launch(
             name=instance_name,
