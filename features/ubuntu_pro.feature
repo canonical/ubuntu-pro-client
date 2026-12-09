@@ -187,7 +187,7 @@ Feature: Command behaviour when auto-attached in an ubuntu PRO image
       | resolute | gcp.pro      |
 
   Scenario Outline: Auto-attach service works on Pro Machine on aws.pro
-    Given a `<release>` aws.pro machine with ubuntu-advantage-tools installed
+    Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I run `systemctl start ua-auto-attach.service` with sudo
     And I create the file `/etc/ubuntu-advantage/uaclient.conf` with the following:
       """
@@ -214,12 +214,12 @@ Feature: Command behaviour when auto-attached in an ubuntu PRO image
       """
 
     Examples: ubuntu release
-      | release |
-      | xenial  |
-      | bionic  |
-      | focal   |
-      | jammy   |
-      | noble   |
+      | release | machine_type |
+      | xenial  | aws.pro      |
+      | bionic  | aws.pro      |
+      | focal   | aws.pro      |
+      | jammy   | aws.pro      |
+      | noble   | aws.pro      |
 
   Scenario Outline: Auto-attach service works on Pro Machine on aws.generic
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
