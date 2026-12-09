@@ -98,13 +98,13 @@ Feature: CLI security-status command
     Then stdout is a json matching the `ua_security_status` schema
     Then stdout matches regexp:
       """
-      {"name": "cve-\d+-\d+", "patched": true}
+      {"name": "cve-2023-31436", "patched": true}
       """
     When I run `pro security-status --format yaml` as non-root
     Then stdout is a yaml matching the `ua_security_status` schema
     And stdout matches regexp:
       """
-      \s*- name: cve-\d+-\d+
+      \s*- name: cve-2023-31436
       \s*  patched: true
       """
 
