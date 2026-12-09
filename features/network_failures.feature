@@ -91,3 +91,65 @@ Feature: Ensure network errors are handled gracefully across various services
       | noble    | lxd-vm        | realtime-kernel |
       | xenial   | lxd-container | livepatch       |
       | resolute | lxd-container | livepatch       |
+
+  Scenario Outline: Backends that stall or drop the connection after connecting are handled gracefully
+    # The servers complete the TLS handshake and then never respond (stall)
+    # or close the connection without responding (drop). These failures
+    # surface from the HTTP client after the connection is established.
+    Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
+    When I start a `stall` TLS server on port `8443`
+    And I start a `drop` TLS server on port `8444`
+    # Contract server, unattached
+    And I change config key `contract_url` to use value `https://localhost:8443`
+    And I verify that running `pro status` `with sudo` exits `1`
+    Then stderr contains substring:
+      """
+      Failed to connect to https://localhost:8443/
+      """
+    And the machine is unattached
+    When I change config key `contract_url` to use value `https://localhost:8444`
+    And I verify that running `pro status` `with sudo` exits `1`
+    Then stderr contains substring:
+      """
+      Failed to connect to https://localhost:8444/
+      """
+    # Security API
+    When I change config key `security_url` to use value `https://localhost:8443`
+    And I verify that running `pro fix USN-1234-1` `with sudo` exits `1`
+    Then stderr contains substring:
+      """
+      Failed to connect to https://localhost:8443/
+      """
+    When I change config key `security_url` to use value `https://localhost:8444`
+    And I verify that running `pro fix USN-1234-1` `with sudo` exits `1`
+    Then stderr contains substring:
+      """
+      Failed to connect to https://localhost:8444/
+      """
+    # Contract server, attached
+    When I change config key `contract_url` to use value `https://contracts.canonical.com`
+    And I attach `contract_token` with sudo and options `--no-auto-enable`
+    Then the machine is attached
+    When I change config key `contract_url` to use value `https://localhost:8443`
+    And I verify that running `pro enable livepatch --assume-yes` `with sudo` exits `1`
+    Then stderr contains substring:
+      """
+      Failed to connect to https://localhost:8443/
+      """
+    When I change config key `contract_url` to use value `https://localhost:8444`
+    And I verify that running `pro enable livepatch --assume-yes` `with sudo` exits `1`
+    Then stderr contains substring:
+      """
+      Failed to connect to https://localhost:8444/
+      """
+    # None of the failures above may have been logged as a crash
+    When I run `cat /var/log/ubuntu-advantage.log` with sudo
+    Then stdout does not contain substring:
+      """
+      Unhandled exception, please file a bug
+      """
+
+    Examples: ubuntu release
+      | release  | machine_type  |
+      | xenial   | lxd-container |
+      | resolute | lxd-container |
