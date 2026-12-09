@@ -91,7 +91,7 @@ Feature: Pro is expected version
       | stonking | lxd-vm         |
 
   @uses.config.check_version @upgrade
-  Scenario Outline: Check pro version
+  Scenario Outline: Check pro version (upgrade)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I run `dpkg-query --showformat='${Version}' --show ubuntu-pro-client` with sudo
     Then I will see the following on stdout:

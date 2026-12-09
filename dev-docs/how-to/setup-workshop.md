@@ -1,6 +1,6 @@
 # Set up Workshop for Ubuntu Pro Client
 
-[Canonical Workshop](https://canonical-workshop.readthedocs-hosted.com/) is the
+[Canonical Workshop](https://ubuntu.com/workshop/docs/) is the
 recommended way to get a development environment running quickly. It manages a
 sandboxed Ubuntu container with all required tooling pre-installed.
 
@@ -31,15 +31,39 @@ From the root of the repository, run:
 workshop launch
 ```
 
-This builds a fresh Ubuntu 24.04 VM, installs the `uv` SDK, and mounts your
-local checkout inside it. This may take a few minutes the first time.
+This creates an Ubuntu 24.04 LXD container, installs the SDKs listed in
+`workshop.yaml`, the package build dependencies and `tox`, and mounts your
+checkout at `/project`.
+
+## Sign in to GitHub
+
+This step is optional. It enables use of the `gh` CLI inside the workshop.
+
+First, create a GitHub PAT and assign your preferred permissions. Note that
+agents working inside your workshop may have full access to the `gh` CLI, so
+use the smallest set of permissions that is necessary.
+
+Store the PAT in your host keyring. `secret-tool` prompts for the token:
+
+```bash
+secret-tool store --label="GitHub token for workshops" service github account workshop-agents
+```
+
+Connect the token to the workshop's `gh-cli` SDK:
+
+```bash
+workshop connect ubuntu-pro-client/gh-cli:github-token ubuntu-pro-client/system:github-token
+```
+
+`gh` reads the token from your keyring each time it runs, so a new token takes
+effect immediately. The connection lasts until you remove the workshop.
 
 ## Verify the setup
 
 Run the unit tests to confirm everything is working:
 
 ```bash
-workshop test
+workshop run test
 ```
 
 If the tests pass, your environment is set up correctly.

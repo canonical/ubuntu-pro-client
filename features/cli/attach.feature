@@ -204,54 +204,7 @@ Feature: CLI attach command
       | noble    | lxd-container |
       | resolute | lxd-container |
 
-  Scenario Outline: Attach and Check for contract change in status checking
-    Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
-    When I attach `contract_token` with sudo
-    Then stdout matches regexp:
-      """
-      Ubuntu Pro: ESM Infra enabled
-      """
-    And stdout matches regexp:
-      """
-      This machine is now attached to
-      """
-    And I verify that `esm-infra` is enabled
-    When I set the machine token overlay to the following yaml
-      """
-      machineTokenInfo:
-        contractInfo:
-          effectiveTo: 2000-01-02T03:04:05Z
-      """
-    And I delete the file `/var/lib/ubuntu-advantage/jobs-status.json`
-    And I run `python3 /usr/lib/ubuntu-advantage/timer.py` with sudo
-    And I run `pro status` with sudo
-    Then stdout matches regexp:
-      """
-      A change has been detected in your contract.
-      Please run `sudo pro refresh`.
-      """
-    When I run `pro refresh contract` with sudo
-    Then stdout matches regexp:
-      """
-      Successfully refreshed your subscription.
-      """
-    # remove machine token overlay
-    When I change config key `features` to use value `{}`
-    And I run `pro status` with sudo
-    Then stdout does not match regexp:
-      """
-      A change has been detected in your contract.
-      Please run `sudo pro refresh`.
-      """
-
-    Examples: ubuntu release livepatch status
-      | release | machine_type |
-
-  # removing until we add this feature back in a way that doesn't hammer the server
-  # | xenial  | lxd-container |
-  # | bionic  | lxd-container |
-  # | focal   | lxd-container |
-  Scenario Outline: Attach and Check for contract change in status checking
+  Scenario Outline: Attach fails when entitlements share the same directives
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I create the file `/tmp/response-overlay.json` with the following:
       """

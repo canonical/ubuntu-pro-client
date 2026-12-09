@@ -11,14 +11,17 @@ Please wait until a maintainer confirms that the work is wanted and assigns the 
 ## Getting started
 
 The recommended way to get a working development environment is
-[Canonical Workshop](https://canonical-workshop.readthedocs-hosted.com/).
+[Canonical Workshop](https://ubuntu.com/workshop/docs/).
 Install it, then from the repository root run:
 
 ```bash
-workshop test
+workshop launch
+workshop run test
 ```
 
-Workshop handles the Python toolchain automatically and exposes `workshop <COMMAND>` for common tasks.
+Workshop installs the build dependencies and Python tooling, and exposes the
+CI checks as `workshop run <ACTION>`. Run `workshop actions` to see the full
+list.
 
 If you prefer a manual setup, or need to run the integration tests, follow the
 full tutorial:

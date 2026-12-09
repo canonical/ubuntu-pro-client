@@ -1,2 +1,3 @@
-apt update
-apt install devscripts equivs
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -q
+apt-get install -qy --no-install-recommends make hunspell python3-dev

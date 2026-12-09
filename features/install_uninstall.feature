@@ -126,7 +126,7 @@ Feature: Pro Install and Uninstall related tests
       | focal   | lxd-container |
 
   @skip_local_environment @skip_prebuilt_environment
-  Scenario Outline: Package ubuntu-advantage-tools now install
+  Scenario Outline: Package ubuntu-advantage-tools now install (aws.pro)
     Given a `<release>` `<machine_type>` machine
     When I install transition package ubuntu-advantage-tools
     Then I verify that `ubuntu-pro-auto-attach` is installed
@@ -136,7 +136,6 @@ Feature: Pro Install and Uninstall related tests
       | xenial  | aws.pro      |
       | bionic  | aws.pro      |
       | focal   | aws.pro      |
-      | jammy   | aws.pro      |
       | jammy   | aws.pro      |
 
   @skip_local_environment @skip_prebuilt_environment

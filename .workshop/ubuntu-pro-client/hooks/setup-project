@@ -1,2 +1,2 @@
 sudo make deps
-pre-commit install
+uv tool install tox --with tox-uv

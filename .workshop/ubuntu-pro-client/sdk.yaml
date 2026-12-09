@@ -1,14 +1,3 @@
-# For details: https://canonical-workshop.readthedocs-hosted.com/latest/explanation/sdks/sdks/#sketch-sdk
+# In-project SDK. Its hooks install the system packages and tools the
+# workshop needs: https://ubuntu.com/workshop/docs/explanation/sdks/runtime-hooks/
 name: ubuntu-pro-client
-plugs:
-# Use this configuration to mount a host directory to the workshop
-# models:
-#   interface: mount
-#   workshop-target: /home/workshop/models
-slots:
-
-# Use this configuration to expose a port, then add a corresponding system SDK plug
-# More details: https://canonical-workshop.readthedocs-hosted.com/latest/how-to/customize-workshops/forward-ports/
-# my-web-server:
-#   interface: tunnel
-#   endpoint: 8080
