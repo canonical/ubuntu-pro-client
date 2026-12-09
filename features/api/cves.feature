@@ -1,20 +1,20 @@
 Feature: Client behaviour for CVE vulnerabilities API
 
   @uses.config.contract_token
-  Scenario Outline: CVE vulnerabilities for xenial machine
+  Scenario Outline: CVE vulnerabilities on an Ubuntu machine
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I attach `contract_token` with sudo
     # Check we can download and parse the JSON data
     And I run `pro api u.pro.security.cves.v1` as non-root
-    And I push static file `security_issues_xenial.json.xz` to machine
+    And I push static file `security_issues_bionic.json.xz` to machine
     And I create the file `/tmp/response-overlay.json` with the following:
       """
       {
-        "https://security-metadata.canonical.com/oval/com.ubuntu.xenial.pkg.json.xz": [
+        "https://security-metadata.canonical.com/oval/com.ubuntu.bionic.pkg.json.xz": [
           {
             "code": 200,
             "response": {
-              "file_path": "/tmp/security_issues_xenial.json.xz"
+              "file_path": "/tmp/security_issues_bionic.json.xz"
             }
           }]
       }
@@ -38,16 +38,6 @@ Feature: Client behaviour for CVE vulnerabilities API
               "priority": "low",
               "published_at": ".*"
             },
-            "CVE-2019-18276": {
-              "cvss_score": 7.8,
-              "cvss_severity": "high",
-              "description": "An issue was discovered in disable_priv_mode in shell.c in GNU Bash through\n5.0 patch 11. By default, if Bash is run with its effective UID not equal\nto its real UID, it will drop privileges by setting its effective UID to\nits real UID. However, it does so incorrectly. On Linux and other systems\nthat support \\"saved UID\\" functionality, the saved UID is not dropped. An\nattacker with command execution in the shell can use \\"enable -f\\" for\nruntime loading of a new builtin, which can be a shared object that calls\nsetuid() and therefore regains privileges. However, binaries running with\nan effective UID of 0 are unaffected.",
-              "notes": [
-                "sbeattie> This issue appears to only affect bash when bash is\nsetuid. Ubuntu does not ship with bash setuid, so this has minimal\nimpact for Ubuntu users. This is why we have rated the priority\nfor this issue 'low'.\nreproducer steps in the suse bugzilla"
-              ],
-              "priority": "low",
-              "published_at": ".*"
-            },
             "CVE-2023-3297": {
               "cvss_score": 8.1,
               "cvss_severity": "high",
@@ -62,7 +52,7 @@ Feature: Client behaviour for CVE vulnerabilities API
           },
           "packages": {
             "accountsservice": {
-              "current_version": "0.6.40-2ubuntu11.6",
+              "current_version": "0.6.45-1ubuntu1.3",
               "cves": [
                 {
                   "fix_origin": null,
@@ -73,24 +63,13 @@ Feature: Client behaviour for CVE vulnerabilities API
                 {
                   "fix_origin": "esm-infra",
                   "fix_status": "fixed",
-                  "fix_version": "0.6.40-2ubuntu11.6\+esm1",
+                  "fix_version": "0.6.45-1ubuntu1.3\+esm1",
                   "name": "CVE-2023-3297"
                 }
               ]
             },
-            "bash": {
-              "current_version": "4.3-14ubuntu1.4",
-              "cves": [
-                {
-                  "fix_origin": "esm-infra",
-                  "fix_status": "fixed",
-                  "fix_version": "4.3-14ubuntu1.4\+esm1",
-                  "name": "CVE-2019-18276"
-                }
-              ]
-            },
             "libaccountsservice0": {
-              "current_version": "0.6.40-2ubuntu11.6",
+              "current_version": "0.6.45-1ubuntu1.3",
               "cves": [
                 {
                   "fix_origin": null,
@@ -101,7 +80,7 @@ Feature: Client behaviour for CVE vulnerabilities API
                 {
                   "fix_origin": "esm-infra",
                   "fix_status": "fixed",
-                  "fix_version": "0.6.40-2ubuntu11.6\+esm1",
+                  "fix_version": "0.6.45-1ubuntu1.3\+esm1",
                   "name": "CVE-2023-3297"
                 }
               ]
@@ -131,7 +110,7 @@ Feature: Client behaviour for CVE vulnerabilities API
           },
           "packages": {
             "accountsservice": {
-              "current_version": "0.6.40-2ubuntu11.6",
+              "current_version": "0.6.45-1ubuntu1.3",
               "cves": [
                 {
                   "fix_origin": null,
@@ -142,7 +121,7 @@ Feature: Client behaviour for CVE vulnerabilities API
               ]
             },
             "libaccountsservice0": {
-              "current_version": "0.6.40-2ubuntu11.6",
+              "current_version": "0.6.45-1ubuntu1.3",
               "cves": [
                 {
                   "fix_origin": null,
@@ -166,16 +145,6 @@ Feature: Client behaviour for CVE vulnerabilities API
       {
         "attributes": {
           "cves": {
-            "CVE-2019-18276": {
-              "cvss_score": 7.8,
-              "cvss_severity": "high",
-              "description": "An issue was discovered in disable_priv_mode in shell.c in GNU Bash through\n5.0 patch 11. By default, if Bash is run with its effective UID not equal\nto its real UID, it will drop privileges by setting its effective UID to\nits real UID. However, it does so incorrectly. On Linux and other systems\nthat support \\"saved UID\\" functionality, the saved UID is not dropped. An\nattacker with command execution in the shell can use \\"enable -f\\" for\nruntime loading of a new builtin, which can be a shared object that calls\nsetuid() and therefore regains privileges. However, binaries running with\nan effective UID of 0 are unaffected.",
-              "notes": [
-                "sbeattie> This issue appears to only affect bash when bash is\nsetuid. Ubuntu does not ship with bash setuid, so this has minimal\nimpact for Ubuntu users. This is why we have rated the priority\nfor this issue 'low'.\nreproducer steps in the suse bugzilla"
-              ],
-              "priority": "low",
-              "published_at": ".*"
-            },
             "CVE-2023-3297": {
               "cvss_score": 8.1,
               "cvss_severity": "high",
@@ -190,34 +159,23 @@ Feature: Client behaviour for CVE vulnerabilities API
           },
           "packages": {
             "accountsservice": {
-              "current_version": "0.6.40-2ubuntu11.6",
+              "current_version": "0.6.45-1ubuntu1.3",
               "cves": [
                 {
                   "fix_origin": "esm-infra",
                   "fix_status": "fixed",
-                  "fix_version": "0.6.40-2ubuntu11.6\+esm1",
+                  "fix_version": "0.6.45-1ubuntu1.3\+esm1",
                   "name": "CVE-2023-3297"
                 }
               ]
             },
-            "bash": {
-              "current_version": "4.3-14ubuntu1.4",
-              "cves": [
-                {
-                  "fix_origin": "esm-infra",
-                  "fix_status": "fixed",
-                  "fix_version": "4.3-14ubuntu1.4\+esm1",
-                  "name": "CVE-2019-18276"
-                }
-              ]
-            },
             "libaccountsservice0": {
-              "current_version": "0.6.40-2ubuntu11.6",
+              "current_version": "0.6.45-1ubuntu1.3",
               "cves": [
                 {
                   "fix_origin": "esm-infra",
                   "fix_status": "fixed",
-                  "fix_version": "0.6.40-2ubuntu11.6\+esm1",
+                  "fix_version": "0.6.45-1ubuntu1.3\+esm1",
                   "name": "CVE-2023-3297"
                 }
               ]
@@ -244,21 +202,11 @@ Feature: Client behaviour for CVE vulnerabilities API
               "notes": [],
               "priority": "low",
               "published_at": ".*"
-            },
-            "CVE-2019-18276": {
-              "cvss_score": 7.8,
-              "cvss_severity": "high",
-              "description": "An issue was discovered in disable_priv_mode in shell.c in GNU Bash through\n5.0 patch 11. By default, if Bash is run with its effective UID not equal\nto its real UID, it will drop privileges by setting its effective UID to\nits real UID. However, it does so incorrectly. On Linux and other systems\nthat support \\"saved UID\\" functionality, the saved UID is not dropped. An\nattacker with command execution in the shell can use \\"enable -f\\" for\nruntime loading of a new builtin, which can be a shared object that calls\nsetuid() and therefore regains privileges. However, binaries running with\nan effective UID of 0 are unaffected.",
-              "notes": [
-                "sbeattie> This issue appears to only affect bash when bash is\nsetuid. Ubuntu does not ship with bash setuid, so this has minimal\nimpact for Ubuntu users. This is why we have rated the priority\nfor this issue 'low'.\nreproducer steps in the suse bugzilla"
-              ],
-              "priority": "low",
-              "published_at": ".*"
             }
           },
           "packages": {
             "accountsservice": {
-              "current_version": "0.6.40-2ubuntu11.6\+esm1",
+              "current_version": "0.6.45-1ubuntu1.3\+esm\d+",
               "cves": [
                 {
                   "fix_origin": null,
@@ -268,19 +216,8 @@ Feature: Client behaviour for CVE vulnerabilities API
                 }
               ]
             },
-            "bash": {
-              "current_version": "4.3-14ubuntu1.4",
-              "cves": [
-                {
-                  "fix_origin": "esm-infra",
-                  "fix_status": "fixed",
-                  "fix_version": "4.3-14ubuntu1.4\+esm1",
-                  "name": "CVE-2019-18276"
-                }
-              ]
-            },
             "libaccountsservice0": {
-              "current_version": "0.6.40-2ubuntu11.6\+esm1",
+              "current_version": "0.6.45-1ubuntu1.3\+esm\d+",
               "cves": [
                 {
                   "fix_origin": null,
@@ -301,4 +238,4 @@ Feature: Client behaviour for CVE vulnerabilities API
 
     Examples: ubuntu release
       | release | machine_type  |
-      | xenial  | lxd-container |
+      | bionic  | lxd-container |

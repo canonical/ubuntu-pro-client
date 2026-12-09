@@ -641,7 +641,7 @@ Feature: CLI enable command
 
     Examples: ubuntu release
       | release | machine_type  |
-      | xenial  | lxd-container |
+      | bionic  | lxd-container |
 
   Scenario Outline: Attached enable with corrupt lock
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed

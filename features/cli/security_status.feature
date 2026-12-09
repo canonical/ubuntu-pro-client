@@ -98,19 +98,19 @@ Feature: CLI security-status command
     Then stdout is a json matching the `ua_security_status` schema
     Then stdout matches regexp:
       """
-      {"name": "cve-2013-1798", "patched": true}
+      {"name": "cve-\d+-\d+", "patched": true}
       """
     When I run `pro security-status --format yaml` as non-root
     Then stdout is a yaml matching the `ua_security_status` schema
     And stdout matches regexp:
       """
-      \s*- name: cve-2013-1798
+      \s*- name: cve-\d+-\d+
       \s*  patched: true
       """
 
     Examples: ubuntu release
       | release | machine_type |
-      | xenial  | lxd-vm       |
+      | bionic  | lxd-vm       |
 
   @uses.config.contract_token @arm64
   Scenario Outline: Run security status in an Ubuntu machine
@@ -137,10 +137,10 @@ Feature: CLI security-status command
       This machine is NOT attached to an Ubuntu Pro subscription.
 
       Ubuntu Pro with 'esm-infra' enabled provides security updates for
-      Main/Restricted packages until 2026\. There (is|are) \d+ pending security update[s]?\.
+      Main/Restricted packages until 2028\. There (is|are) \d+ pending security update[s]?\.
 
       Ubuntu Pro with 'esm-apps' enabled provides security updates for
-      Universe/Multiverse packages until 2026\. There (is|are) \d+ pending security update[s]?\.
+      Universe/Multiverse packages until 2028\. There (is|are) \d+ pending security update[s]?\.
 
       Try Ubuntu Pro with a free personal subscription on up to 5 machines.
       Learn more at https://ubuntu.com/pro
@@ -156,7 +156,7 @@ Feature: CLI security-status command
       and esm-infra is not enabled.
 
       Ubuntu Pro with 'esm-infra' enabled provides security updates for
-      Main/Restricted packages until 2026\. There (is|are) \d+ pending security update[s]?\.
+      Main/Restricted packages until 2028\. There (is|are) \d+ pending security update[s]?\.
 
       Run 'pro help esm-infra' to learn more
 
@@ -178,7 +178,7 @@ Feature: CLI security-status command
        +\d+ package[s]? from Ubuntu Universe/Multiverse repository
 
       Ubuntu Pro with 'esm-apps' enabled provides security updates for
-      Universe/Multiverse packages until 2026\. There (is|are) \d+ pending security update[s]?\.
+      Universe/Multiverse packages until 2028\. There (is|are) \d+ pending security update[s]?\.
 
       Run 'pro help esm-apps' to learn more
 
@@ -210,11 +210,11 @@ Feature: CLI security-status command
       This machine is attached to an Ubuntu Pro subscription.
 
       Main/Restricted packages are receiving security updates from
-      Ubuntu Pro with 'esm-infra' enabled until 2026\. You have received \d+ security
+      Ubuntu Pro with 'esm-infra' enabled until 2028\. You have received \d+ security
       update[s]?\. There (is|are) \d+ pending security update[s]?\.
 
       Universe/Multiverse packages are receiving security updates from
-      Ubuntu Pro with 'esm-apps' enabled until 2026\. There (is|are) \d+ pending security update[s]?\.
+      Ubuntu Pro with 'esm-apps' enabled until 2028\. There (is|are) \d+ pending security update[s]?\.
       """
     When I verify root and non-root `pro security-status --esm-infra` calls have the same output
     And I run `pro security-status --esm-infra` as non-root
@@ -224,7 +224,7 @@ Feature: CLI security-status command
        +\d+ packages from Ubuntu Main/Restricted repository
 
       Main/Restricted packages are receiving security updates from
-      Ubuntu Pro with 'esm-infra' enabled until 2026\. You have received \d+ security
+      Ubuntu Pro with 'esm-infra' enabled until 2028\. You have received \d+ security
       update[s]?\. There (is|are) \d+ pending security update[s]?\.
 
       Run 'pro help esm-infra' to learn more
@@ -247,7 +247,7 @@ Feature: CLI security-status command
        +\d+ package[s]? from Ubuntu Universe/Multiverse repository
 
       Universe/Multiverse packages are receiving security updates from
-      Ubuntu Pro with 'esm-apps' enabled until 2026\. There (is|are) \d+ pending security update[s]?\.
+      Ubuntu Pro with 'esm-apps' enabled until 2028\. There (is|are) \d+ pending security update[s]?\.
 
       Run 'pro help esm-apps' to learn more
 
@@ -279,11 +279,11 @@ Feature: CLI security-status command
       This machine is attached to an Ubuntu Pro subscription.
 
       Main/Restricted packages are receiving security updates from
-      Ubuntu Pro with 'esm-infra' enabled until 2026\. You have received \d+ security
+      Ubuntu Pro with 'esm-infra' enabled until 2028\. You have received \d+ security
       update[s]?\.
 
       Universe/Multiverse packages are receiving security updates from
-      Ubuntu Pro with 'esm-apps' enabled until 2026\. You have received \d+ security
+      Ubuntu Pro with 'esm-apps' enabled until 2028\. You have received \d+ security
       update[s]?\.
       """
     When I run `pro disable esm-infra esm-apps` with sudo
@@ -306,12 +306,12 @@ Feature: CLI security-status command
       This machine is attached to an Ubuntu Pro subscription.
 
       Ubuntu Pro with 'esm-infra' enabled provides security updates for
-      Main/Restricted packages until 2026.
+      Main/Restricted packages until 2028.
 
       Enable esm-infra with: pro enable esm-infra
 
       Ubuntu Pro with 'esm-apps' enabled provides security updates for
-      Universe/Multiverse packages until 2026.
+      Universe/Multiverse packages until 2028.
 
       Enable esm-apps with: pro enable esm-apps
       """
@@ -361,7 +361,7 @@ Feature: CLI security-status command
       and esm-infra is not enabled.
 
       Ubuntu Pro with 'esm-infra' enabled provides security updates for
-      Main/Restricted packages until 2026.
+      Main/Restricted packages until 2028.
 
       Run 'pro help esm-infra' to learn more
 
@@ -376,7 +376,7 @@ Feature: CLI security-status command
        +\d+ package[s]? from Ubuntu Universe/Multiverse repository
 
       Ubuntu Pro with 'esm-apps' enabled provides security updates for
-      Universe/Multiverse packages until 2026.
+      Universe/Multiverse packages until 2028.
 
       Run 'pro help esm-apps' to learn more
 
@@ -413,12 +413,12 @@ Feature: CLI security-status command
       This machine is attached to an Ubuntu Pro subscription.
 
       Ubuntu Pro with 'esm-infra' enabled provides security updates for
-      Main/Restricted packages until 2026.
+      Main/Restricted packages until 2028.
 
       Enable esm-infra with: pro enable esm-infra
 
       Ubuntu Pro with 'esm-apps' enabled provides security updates for
-      Universe/Multiverse packages until 2026.
+      Universe/Multiverse packages until 2028.
 
       Enable esm-apps with: pro enable esm-apps
       """
@@ -445,19 +445,19 @@ Feature: CLI security-status command
       This machine is attached to an Ubuntu Pro subscription.
 
       Ubuntu Pro with 'esm-infra' enabled provides security updates for
-      Main/Restricted packages until 2026.
+      Main/Restricted packages until 2028.
 
       Enable esm-infra with: pro enable esm-infra
 
       Ubuntu Pro with 'esm-apps' enabled provides security updates for
-      Universe/Multiverse packages until 2026.
+      Universe/Multiverse packages until 2028.
 
       Enable esm-apps with: pro enable esm-apps
       """
 
     Examples: ubuntu release
       | release | machine_type  |
-      | xenial  | lxd-container |
+      | bionic  | lxd-container |
 
   @uses.config.contract_token
   Scenario Outline: Run security status in an Ubuntu machine (update-notifier-common)
@@ -1306,6 +1306,6 @@ Feature: CLI security-status command
       """
 
     Examples: ubuntu release
-      | release | machine_type  | pkg_in_updates        | pkg_in_security      |
-      | xenial  | lxd-container | base-files=9.4ubuntu4 | wget=1.17.1-1ubuntu1 |
-      | noble   | lxd-container | zip=3.0-13build1      | less=590-2ubuntu2    |
+      | release | machine_type  | pkg_in_updates   | pkg_in_security      |
+      | bionic  | lxd-container | psmisc=23.1-1    | wget=1.19.4-1ubuntu2 |
+      | noble   | lxd-container | zip=3.0-13build1 | less=590-2ubuntu2    |

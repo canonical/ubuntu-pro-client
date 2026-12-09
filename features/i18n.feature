@@ -67,7 +67,7 @@ Feature: Pro supports multiple languages
       | questing | lxd-container |
       | stonking | lxd-container |
 
-  # Note: Translations do work on xenial, but our test environment triggers a bug in python that
+  # Note: Translations do work on bionic, but our test environment triggers a bug in python that
   # causes it to think we're in an ascii-only environment
   Scenario Outline: Translation doesn't error when python thinks it's ascii only
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
@@ -84,7 +84,7 @@ Feature: Pro supports multiple languages
 
     Examples: ubuntu release
       | release | machine_type  |
-      | xenial  | lxd-container |
+      | bionic  | lxd-container |
 
   Scenario Outline: apt-hook translations work
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed

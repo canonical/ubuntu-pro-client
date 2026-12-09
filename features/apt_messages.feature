@@ -1,7 +1,7 @@
 Feature: APT Messages
 
   @uses.config.contract_token @arm64
-  Scenario Outline: APT JSON Hook prints package counts correctly on xenial
+  Scenario Outline: APT JSON Hook prints package counts correctly
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I attach `contract_token` with sudo
     When I apt upgrade
@@ -73,8 +73,8 @@ Feature: APT Messages
       """
 
     Examples: ubuntu release
-      | release | machine_type  | standard-pkg              | infra-pkg                                            | apps-pkg     |
-      | xenial  | lxd-container | apparmor=2.10.95-0ubuntu2 | curl=7.47.0-1ubuntu2 libcurl3-gnutls=7.47.0-1ubuntu2 | hello=2.10-1 |
+      | release | machine_type  | standard-pkg        | infra-pkg                                     | apps-pkg            |
+      | bionic  | lxd-container | unzip=6.0-21ubuntu1 | gzip=1.6-5ubuntu1.2 gzip-win32=1.6-5ubuntu1.2 | axel=2.16.1-1build1 |
 
   @uses.config.contract_token
   Scenario Outline: APT Hook advertises esm-infra on upgrade
@@ -131,9 +131,9 @@ Feature: APT Messages
 
     Examples: ubuntu release
       | release | machine_type  | ad_message                                                                                |
-      | xenial  | lxd-container | Learn more about Ubuntu Pro for <version>\.04 at https:\/\/ubuntu\.com\/<version>-04      |
-      | bionic  | lxd-container | Learn more about Ubuntu Pro for 18\.04 at https:\/\/ubuntu\.com\/18-04                    |
-      | focal   | lxd-container | Learn more about Ubuntu Pro at https:\/\/ubuntu\.com\/pro                                 |
+      | xenial  | lxd-container | Learn more about Ubuntu Pro for <version>\\.04 at https:\\/\\/ubuntu\\.com\\/<version>-04 |
+      | bionic  | lxd-container | Learn more about Ubuntu Pro for 18\\.04 at https:\\/\\/ubuntu\\.com\\/18-04               |
+      | focal   | lxd-container | Learn more about Ubuntu Pro at https:\\/\\/ubuntu\\.com\\/pro                             |
 
   @uses.config.contract_token
   Scenario Outline: APT Hook advertises esm-apps on upgrade

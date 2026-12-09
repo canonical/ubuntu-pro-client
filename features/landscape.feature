@@ -331,5 +331,5 @@ Feature: Enable landscape on Ubuntu
 
     Examples: ubuntu release
       | release | machine_type  |
-      | xenial  | lxd-container |
+      | bionic  | lxd-container |
       | jammy   | lxd-container |

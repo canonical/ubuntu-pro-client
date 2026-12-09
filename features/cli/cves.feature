@@ -6,15 +6,15 @@ Feature: CLI cves command
     When I attach `contract_token` with sudo
     # Check we can download and parse the JSON data
     And I run `pro cves` as non-root
-    And I push static file `security_issues_xenial.json.xz` to machine
+    And I push static file `security_issues_bionic.json.xz` to machine
     And I create the file `/tmp/response-overlay.json` with the following:
       """
       {
-        "https://security-metadata.canonical.com/oval/com.ubuntu.xenial.pkg.json.xz": [
+        "https://security-metadata.canonical.com/oval/com.ubuntu.bionic.pkg.json.xz": [
           {
             "code": 200,
             "response": {
-              "file_path": "/tmp/security_issues_xenial.json.xz"
+              "file_path": "/tmp/security_issues_bionic.json.xz"
             }
           }]
       }
@@ -30,7 +30,6 @@ Feature: CLI cves command
       Package              Priority  Origin     Vulnerability
       accountsservice      medium    esm-infra  CVE-2023-3297
       accountsservice      low       -          CVE-2012-6655
-      bash                 low       esm-infra  CVE-2019-18276
       libaccountsservice0  medium    esm-infra  CVE-2023-3297
       libaccountsservice0  low       -          CVE-2012-6655
       """
@@ -39,7 +38,6 @@ Feature: CLI cves command
       """
       Package              Priority  Origin     Vulnerability
       accountsservice      medium    esm-infra  CVE-2023-3297
-      bash                 low       esm-infra  CVE-2019-18276
       libaccountsservice0  medium    esm-infra  CVE-2023-3297
       """
     When I run `pro cves --unfixable` as non-root
@@ -49,7 +47,7 @@ Feature: CLI cves command
       accountsservice      low       -       CVE-2012-6655
       libaccountsservice0  low       -       CVE-2012-6655
       """
-    When I apt install `bash accountsservice libaccountsservice0`
+    When I apt install `accountsservice libaccountsservice0`
     And I run `pro cves` as non-root
     Then I will see the following on stdout:
       """
@@ -65,7 +63,7 @@ Feature: CLI cves command
 
     Examples: ubuntu release
       | release | machine_type  |
-      | xenial  | lxd-container |
+      | bionic  | lxd-container |
 
   @uses.config.contract_token
   Scenario Outline: cve command for fixable esm-apps issues
@@ -145,4 +143,4 @@ Feature: CLI cves command
 
     Examples: ubuntu release
       | release | machine_type  |
-      | xenial  | lxd-container |
+      | bionic  | lxd-container |
