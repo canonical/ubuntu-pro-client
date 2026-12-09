@@ -37,7 +37,7 @@ Feature: Pro supports multiple languages
       | noble    | lxd-container |
       | resolute | lxd-container |
 
-  Scenario Outline: Translation works
+  Scenario Outline: Translation works (non-LTS)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I run shell command `LANGUAGE=pt_BR.UTF-8 pro security-status` as non-root
     Then stdout contains substring:

@@ -13,12 +13,15 @@ clean:
 	find . -type d -name '*__pycache__' -delete
 	$(MAKE) -C apt-hook clean
 
+# mk-build-deps writes .buildinfo and .changes files to the current directory,
+# so it runs in a temporary one.
 deps:
 	@which mk-build-deps > /dev/null || { \
 		echo "Missing mk-build-deps; installing devscripts, equivs."; \
 		apt-get install --no-install-recommends --yes devscripts equivs; \
 	}
-	mk-build-deps --tool "apt-get --no-install-recommends --yes" \
+	cd "$$(mktemp -d)" && mk-build-deps \
+		--tool "apt-get --no-install-recommends --yes" \
 		--install --remove ${mkfile_dir}/debian/control
 	apt install python3-apt
 

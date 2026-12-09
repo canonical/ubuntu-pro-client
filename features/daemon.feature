@@ -327,7 +327,7 @@ Feature: Pro Upgrade Daemon only runs in environments where necessary
       | questing | aws.generic  |
       | resolute | aws.generic  |
 
-  Scenario Outline: daemon does not start when not on gcpgeneric or azuregeneric
+  Scenario Outline: daemon does not start when not on gcpgeneric or azuregeneric (Pro images)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I create the file `/etc/ubuntu-advantage/uaclient.conf` with the following:
       """

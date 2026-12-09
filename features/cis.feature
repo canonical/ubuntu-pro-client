@@ -86,7 +86,7 @@ Feature: Enable cis on Ubuntu
       | bionic  | lxd-container | Canonical_Ubuntu_18.04_CIS-harden.sh        |
       | xenial  | lxd-container | Canonical_Ubuntu_16.04_CIS_v1.1.0-harden.sh |
 
-  Scenario Outline: Attached enable of cis service in a ubuntu machine
+  Scenario Outline: Attached enable of cis service in a ubuntu machine (focal)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I attach `contract_token` with sudo
     And I verify that running `pro enable cis` `with sudo` exits `0`

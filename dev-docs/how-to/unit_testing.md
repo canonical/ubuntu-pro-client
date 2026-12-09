@@ -6,17 +6,17 @@ This guide covers essential setup information required to run the tests.
 
 ## Using Workshop (recommended)
 
-If you have [Canonical Workshop](https://canonical-workshop.readthedocs-hosted.com/)
+If you have [Canonical Workshop](https://ubuntu.com/workshop/docs/)
 installed, running the unit tests is as simple as:
 
 ```shell
-workshop test
+workshop run test
 ```
 
 To run a specific test file:
 
 ```shell
-workshop test -- uaclient/tests/test_actions.py
+workshop run test uaclient/tests/test_actions.py
 ```
 
 Workshop handles the Python toolchain automatically, so no additional setup is
