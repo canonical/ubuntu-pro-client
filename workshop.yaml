@@ -1,11 +1,29 @@
 name: ubuntu-pro-client
 base: ubuntu@24.04
 sdks:
+  - name: system
+    slots:
+      # GitHub PAT. Connect it to the gh-cli SDK's github-token plug with
+      # "workshop connect".
+      github-token:
+        interface: secret
+        attributes:
+          service: github
+          account: workshop-agents
+  - name: project-ubuntu-pro-client
+  - name: gh-cli
+    channel: latest/stable
   - name: uv
+    channel: latest/stable
+  - name: copilot
     channel: latest/stable
 
 actions:
-  test: uv run tox -e test "$@"
-  lint: uv run tox -e flake8 "$@"
-  typecheck: uv run tox -e mypy "$@"
-  format: uv run tox -e black "$@"
+  test: tox -e test ${1:+-- "$@"}
+  lint: tox -e black,isort,flake8,vermin "$@"
+  typecheck: tox -e mypy "$@"
+  format: tox -e format "$@"
+  spellcheck: tox -e spellcheck "$@"
+  # Every check that CI runs on a pull request, minus the integration tests.
+  check: tox -e black,isort,flake8,mypy,vermin,spellcheck,test,tools-test && python3 tools/check-versions-are-consistent.py
+  copilot: copilot "$@"
