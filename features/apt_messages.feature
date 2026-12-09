@@ -666,7 +666,7 @@ Feature: APT Messages
   # Have the new APT output in the full test, using latest releases, and a subset for the
   # old output.
   @uses.config.contract_token
-  Scenario Outline: APT News
+  Scenario Outline: APT News (questing and newer)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I attach `contract_token` with sudo
     When I remove support for `backports` in APT
@@ -1165,7 +1165,7 @@ Feature: APT Messages
       | noble   | lxd-container | jammy         | libcurl4t64     | 8.5.0-2ubuntu10   |
 
   @uses.config.contract_token
-  Scenario Outline: APT news selectors
+  Scenario Outline: APT news selectors (questing and newer)
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I remove support for `backports` in APT
     When I attach `contract_token` with sudo
@@ -1563,13 +1563,9 @@ Feature: APT Messages
       """
 
     Examples: ubuntu release
-      | release | machine_type | wrong_release | package | installed_version |
+      | release  | machine_type  | wrong_release | package        | installed_version |
+      | resolute | lxd-container | noble         | at-spi2-common | 2.60.0-1          |
 
-  # BLOCKED: re-enable resolute once we identify a package that:
-  # - exists on resolute and on at least one different Ubuntu release for wrong_release coverage
-  # - has an installable exact version on resolute for the package selector
-  # - also has a newer candidate on resolute so apt upgrade reports it as held in "Not upgrading"
-  # | resolute | lxd-container | noble         | ... | ... |
   Scenario Outline: APT Hook does not error when run as non-root
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I run `apt upgrade --simulate` as non-root
