@@ -48,6 +48,14 @@ Feature: Client behaviour for CVE vulnerabilities API
               ],
               "priority": "medium",
               "published_at": ".*"
+            },
+            "CVE-2026-41991": {
+              "cvss_score": 4.7,
+              "cvss_severity": "medium",
+              "description": "GNU gzip contains a vulnerability in the gzexe utility related to insecure\ntemporary file handling. When the mktemp utility is not available, gzexe\nfalls back to a predictable temporary file path based on the process ID,\nwhich allows a local attacker to overwrite an arbitrary file.",
+              "notes": [],
+              "priority": "medium",
+              "published_at": ".*"
             }
           },
           "packages": {
@@ -65,6 +73,17 @@ Feature: Client behaviour for CVE vulnerabilities API
                   "fix_status": "fixed",
                   "fix_version": "0.6.45-1ubuntu1.3\+esm1",
                   "name": "CVE-2023-3297"
+                }
+              ]
+            },
+            "gzip": {
+              "current_version": "1.6-5ubuntu1.2",
+              "cves": [
+                {
+                  "fix_origin": "esm-infra",
+                  "fix_status": "fixed",
+                  "fix_version": "1.6-5ubuntu1.2\+esm1",
+                  "name": "CVE-2026-41991"
                 }
               ]
             },
@@ -155,6 +174,14 @@ Feature: Client behaviour for CVE vulnerabilities API
               ],
               "priority": "medium",
               "published_at": ".*"
+            },
+            "CVE-2026-41991": {
+              "cvss_score": 4.7,
+              "cvss_severity": "medium",
+              "description": "GNU gzip contains a vulnerability in the gzexe utility related to insecure\ntemporary file handling. When the mktemp utility is not available, gzexe\nfalls back to a predictable temporary file path based on the process ID,\nwhich allows a local attacker to overwrite an arbitrary file.",
+              "notes": [],
+              "priority": "medium",
+              "published_at": ".*"
             }
           },
           "packages": {
@@ -166,6 +193,17 @@ Feature: Client behaviour for CVE vulnerabilities API
                   "fix_status": "fixed",
                   "fix_version": "0.6.45-1ubuntu1.3\+esm1",
                   "name": "CVE-2023-3297"
+                }
+              ]
+            },
+            "gzip": {
+              "current_version": "1.6-5ubuntu1.2",
+              "cves": [
+                {
+                  "fix_origin": "esm-infra",
+                  "fix_status": "fixed",
+                  "fix_version": "1.6-5ubuntu1.2\+esm1",
+                  "name": "CVE-2026-41991"
                 }
               ]
             },
@@ -202,6 +240,14 @@ Feature: Client behaviour for CVE vulnerabilities API
               "notes": [],
               "priority": "low",
               "published_at": ".*"
+            },
+            "CVE-2026-41991": {
+              "cvss_score": 4.7,
+              "cvss_severity": "medium",
+              "description": "GNU gzip contains a vulnerability in the gzexe utility related to insecure\ntemporary file handling. When the mktemp utility is not available, gzexe\nfalls back to a predictable temporary file path based on the process ID,\nwhich allows a local attacker to overwrite an arbitrary file.",
+              "notes": [],
+              "priority": "medium",
+              "published_at": ".*"
             }
           },
           "packages": {
@@ -213,6 +259,17 @@ Feature: Client behaviour for CVE vulnerabilities API
                   "fix_status": "vulnerable",
                   "fix_version": null,
                   "name": "CVE-2012-6655"
+                }
+              ]
+            },
+            "gzip": {
+              "current_version": "1.6-5ubuntu1.2",
+              "cves": [
+                {
+                  "fix_origin": "esm-infra",
+                  "fix_status": "fixed",
+                  "fix_version": "1.6-5ubuntu1.2\+esm1",
+                  "name": "CVE-2026-41991"
                 }
               ]
             },

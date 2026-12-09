@@ -86,8 +86,9 @@ Feature: CLI security-status command
       """
 
     Examples: ubuntu release
-      | release | machine_type  | package | service  |
-      | bionic  | lxd-container | ansible | esm-apps |
+      | release | machine_type  | package | service   |
+      | bionic  | lxd-container | gzip    | esm-infra |
+      | bionic  | lxd-container | ansible | esm-apps  |
 
   @uses.config.contract_token
   Scenario Outline: Check for livepatch CVEs in security-status on an Ubuntu machine

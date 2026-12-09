@@ -30,6 +30,7 @@ Feature: CLI cves command
       Package              Priority  Origin     Vulnerability
       accountsservice      medium    esm-infra  CVE-2023-3297
       accountsservice      low       -          CVE-2012-6655
+      gzip                 medium    esm-infra  CVE-2026-41991
       libaccountsservice0  medium    esm-infra  CVE-2023-3297
       libaccountsservice0  low       -          CVE-2012-6655
       """
@@ -38,6 +39,7 @@ Feature: CLI cves command
       """
       Package              Priority  Origin     Vulnerability
       accountsservice      medium    esm-infra  CVE-2023-3297
+      gzip                 medium    esm-infra  CVE-2026-41991
       libaccountsservice0  medium    esm-infra  CVE-2023-3297
       """
     When I run `pro cves --unfixable` as non-root
@@ -47,7 +49,7 @@ Feature: CLI cves command
       accountsservice      low       -       CVE-2012-6655
       libaccountsservice0  low       -       CVE-2012-6655
       """
-    When I apt install `accountsservice libaccountsservice0`
+    When I apt install `gzip accountsservice libaccountsservice0`
     And I run `pro cves` as non-root
     Then I will see the following on stdout:
       """
