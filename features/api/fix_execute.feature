@@ -616,8 +616,7 @@ Feature: Fix execute API endpoints
         "type": "CVEFixExecute"
       }
       """
-    When I apt install `libawl-php`
-    And I run `pro api u.pro.security.fix.usn.execute.v1 --data '{"usns": ["USN-4539-1"]}'` as non-root
+    When I run `pro api u.pro.security.fix.usn.execute.v1 --data '{"usns": ["USN-3704-1"]}'` as non-root
     Then stdout is a json matching the `api_response` schema
     And API data field output matches regexp:
       """
@@ -629,10 +628,10 @@ Feature: Fix execute API endpoints
               {
                 "related_usns": [],
                 "target_usn": {
-                  "description": "AWL vulnerability",
+                  "description": "devscripts vulnerability",
                   "errors": null,
                   "status": "not-affected",
-                  "title": "USN-4539-1",
+                  "title": "USN-3704-1",
                   "upgraded_packages": []
                 }
               }
@@ -886,7 +885,7 @@ Feature: Fix execute API endpoints
         "type": "USNFixExecute"
       }
       """
-    When I run `pro api u.pro.security.fix.usn.execute.v1 --data '{"usns": ["USN-4539-1", "USN-4038-1"]}'` with sudo
+    When I run `pro api u.pro.security.fix.usn.execute.v1 --data '{"usns": ["USN-3704-1", "USN-4038-1"]}'` with sudo
     Then stdout is a json matching the `api_response` schema
     And API data field output matches regexp:
       """
@@ -898,10 +897,10 @@ Feature: Fix execute API endpoints
               {
                 "related_usns": [],
                 "target_usn": {
-                  "description": "AWL vulnerability",
+                  "description": "devscripts vulnerability",
                   "errors": null,
                   "status": "not-affected",
-                  "title": "USN-4539-1",
+                  "title": "USN-3704-1",
                   "upgraded_packages": []
                 }
               },

@@ -251,31 +251,31 @@ Feature: Ua fix command behaviour
       Usage: "pro fix CVE-yyyy-nnnn" or "pro fix USN-nnnn"
       """
     When I apt install `libawl-php`
-    And I run `pro fix USN-4539-1 --dry-run` as non-root
+    And I run `pro fix <usn> --dry-run` as non-root
     Then stdout matches regexp:
       """
       .*WARNING: The option --dry-run is being used.
       No packages will be installed when running this command..*
-      USN-4539-1: AWL vulnerability
+      <usn>: <usn_title>
       Associated CVEs:
-       - https://ubuntu.com/security/CVE-2020-11728
+       - https://ubuntu.com/security/<usn_cve>
 
-      Fixing requested USN-4539-1
+      Fixing requested <usn>
       No affected source packages are installed.
 
-      .*✔.* USN-4539-1 does not affect your system.
+      .*✔.* <usn> does not affect your system.
       """
-    When I run `pro fix USN-4539-1` as non-root
+    When I run `pro fix <usn>` as non-root
     Then stdout matches regexp:
       """
-      USN-4539-1: AWL vulnerability
+      <usn>: <usn_title>
       Associated CVEs:
-       - https://ubuntu.com/security/CVE-2020-11728
+       - https://ubuntu.com/security/<usn_cve>
 
-      Fixing requested USN-4539-1
+      Fixing requested <usn>
       No affected source packages are installed.
 
-      .*✔.* USN-4539-1 does not affect your system.
+      .*✔.* <usn> does not affect your system.
       """
     When I run `pro fix CVE-2020-28196` as non-root
     Then stdout matches regexp:
@@ -529,9 +529,9 @@ Feature: Ua fix command behaviour
       """
 
     Examples: ubuntu release details
-      | release | machine_type  |
-      | bionic  | lxd-container |
-      | focal   | wsl           |
+      | release | machine_type  | usn        | usn_title                | usn_cve        |
+      | bionic  | lxd-container | USN-3704-1 | devscripts vulnerability | CVE-2018-13043 |
+      | focal   | wsl           | USN-4539-1 | AWL vulnerability        | CVE-2020-11728 |
 
   Scenario Outline: Fix command on a machine without security/updates source lists
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed

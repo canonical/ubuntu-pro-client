@@ -857,8 +857,7 @@ Feature: Fix plan API endpoints
         "type": "CVEFixPlan"
       }
       """
-    When I apt install `libawl-php`
-    And I run `pro api u.pro.security.fix.usn.plan.v1 --data '{"usns": ["USN-4539-1"]}'` as non-root
+    When I run `pro api u.pro.security.fix.usn.plan.v1 --data '{"usns": ["USN-3704-1"]}'` as non-root
     Then stdout is a json matching the `api_response` schema
     And the json API response data matches the `usn_fix_plan` schema
     Then API data field output matches regexp:
@@ -873,13 +872,13 @@ Feature: Fix plan API endpoints
                 "target_usn_plan": {
                   "additional_data": {
                     "associated_cves": [
-                      "CVE-2020-11728"
+                      "CVE-2018-13043"
                     ],
                     "associated_launchpad_bugs": []
                   },
                   "affected_packages": [],
                   "current_status": "not-affected",
-                  "description": "AWL vulnerability",
+                  "description": "devscripts vulnerability",
                   "error": null,
                   "expected_status": "not-affected",
                   "plan": [
@@ -891,7 +890,7 @@ Feature: Fix plan API endpoints
                       "order": 1
                     }
                   ],
-                  "title": "USN-4539-1",
+                  "title": "USN-3704-1",
                   "warnings": []
                 }
               }
@@ -1681,7 +1680,7 @@ Feature: Fix plan API endpoints
         "type": "USNFixPlan"
       }
       """
-    When I run `pro api u.pro.security.fix.usn.plan.v1 --data '{"usns": ["USN-4539-1", "USN-4038-1"]}'` as non-root
+    When I run `pro api u.pro.security.fix.usn.plan.v1 --data '{"usns": ["USN-3704-1", "USN-4038-1"]}'` as non-root
     Then stdout is a json matching the `api_response` schema
     And the json API response data matches the `usn_fix_plan` schema
     Then API data field output matches regexp:
@@ -1696,13 +1695,13 @@ Feature: Fix plan API endpoints
                 "target_usn_plan": {
                   "additional_data": {
                     "associated_cves": [
-                      "CVE-2020-11728"
+                      "CVE-2018-13043"
                     ],
                     "associated_launchpad_bugs": []
                   },
                   "affected_packages": [],
                   "current_status": "not-affected",
-                  "description": "AWL vulnerability",
+                  "description": "devscripts vulnerability",
                   "error": null,
                   "expected_status": "not-affected",
                   "plan": [
@@ -1714,7 +1713,7 @@ Feature: Fix plan API endpoints
                       "order": 1
                     }
                   ],
-                  "title": "USN-4539-1",
+                  "title": "USN-3704-1",
                   "warnings": []
                 }
               },
