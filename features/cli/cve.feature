@@ -6,15 +6,15 @@ Feature: CLI cve command
     When I attach `contract_token` with sudo
     # Check we can download and parse the JSON data
     And I run `pro cve CVE-2023-3297` as non-root
-    And I push static file `security_issues_xenial.json.xz` to machine
+    And I push static file `security_issues_bionic.json.xz` to machine
     And I create the file `/tmp/response-overlay.json` with the following:
       """
       {
-        "https://security-metadata.canonical.com/oval/com.ubuntu.xenial.pkg.json.xz": [
+        "https://security-metadata.canonical.com/oval/com.ubuntu.bionic.pkg.json.xz": [
           {
             "code": 200,
             "response": {
-              "file_path": "/tmp/security_issues_xenial.json.xz"
+              "file_path": "/tmp/security_issues_bionic.json.xz"
             }
           }]
       }
@@ -44,8 +44,8 @@ Feature: CLI cve command
           0010-set-language.patch patch.
         - eslerm\> CWE-416
       affected_packages:
-        accountsservice:      fixed  \(esm-infra\)  0.6.40-2ubuntu11.6\+esm1
-        libaccountsservice0:  fixed  \(esm-infra\)  0.6.40-2ubuntu11.6\+esm1
+        accountsservice:      fixed  \(esm-infra\)  0.6.45-1ubuntu1.3\+esm1
+        libaccountsservice0:  fixed  \(esm-infra\)  0.6.45-1ubuntu1.3\+esm1
       related_usns:
         USN-6190-2: AccountsService vulnerability
       """
@@ -93,13 +93,13 @@ Feature: CLI cve command
     When I run `pro cve CVE-2025-26520` as non-root
     Then I will see the following on stderr:
       """
-      CVE-2025-26520 doesn't affect Ubuntu 16.04.
+      CVE-2025-26520 doesn't affect Ubuntu 18.04.
       For more information, visit: https://ubuntu.com/security/CVE-2025-26520
       """
 
     Examples: ubuntu release
       | release | machine_type  |
-      | xenial  | lxd-container |
+      | bionic  | lxd-container |
 
   @uses.config.contract_token
   Scenario Outline: cve command for a kernel CVE
@@ -171,4 +171,4 @@ Feature: CLI cve command
 
     Examples: ubuntu release
       | release | machine_type  |
-      | xenial  | lxd-container |
+      | bionic  | lxd-container |

@@ -1,7 +1,7 @@
 Feature: Pro Upgrade Daemon only runs in environments where necessary
 
   @uses.config.contract_token @arm64
-  Scenario Outline: cloud-id-shim service is not installed on anything other than xenial
+  Scenario Outline: cloud-id-shim service is not installed
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     Then I verify that running `systemctl status ubuntu-advantage-cloud-id-shim.service` `with sudo` exits `4`
     Then stderr matches regexp:
@@ -18,42 +18,6 @@ Feature: Pro Upgrade Daemon only runs in environments where necessary
       | questing | lxd-container |
       | resolute | lxd-container |
       | stonking | lxd-container |
-
-  @uses.config.contract_token @arm64
-  Scenario Outline: cloud-id-shim should run in postinst and on boot
-    Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
-    # verify installing pro created the cloud-id file
-    When I run `cat /run/cloud-init/cloud-id` with sudo
-    Then I will see the following on stdout:
-      """
-      lxd
-      """
-    When I run `cat /run/cloud-init/cloud-id-lxd` with sudo
-    Then I will see the following on stdout:
-      """
-      lxd
-      """
-    # verify the shim service runs on boot and creates the cloud-id file
-    When I reboot the machine
-    Then I verify that running `systemctl status ubuntu-advantage-cloud-id-shim.service` `with sudo` exits `3`
-    Then stdout matches regexp:
-      """
-      (code=exited, status=0/SUCCESS)
-      """
-    When I run `cat /run/cloud-init/cloud-id` with sudo
-    Then I will see the following on stdout:
-      """
-      lxd
-      """
-    When I run `cat /run/cloud-init/cloud-id-lxd` with sudo
-    Then I will see the following on stdout:
-      """
-      lxd
-      """
-
-    Examples: version
-      | release | machine_type  |
-      | xenial  | lxd-container |
 
   @uses.config.contract_token
   Scenario Outline: daemon should run when appropriate on gcp generic lts
@@ -103,7 +67,6 @@ Feature: Pro Upgrade Daemon only runs in environments where necessary
       Active: active \(running\)
       """
     # TODO find out what caused memory to go up, try to lower it again
-    Then on `xenial`, systemd status output says memory usage is less than `18` MB
     Then on `bionic`, systemd status output says memory usage is less than `16` MB
     Then on `focal`, systemd status output says memory usage is less than `14` MB
     Then on `jammy`, systemd status output says memory usage is less than `15` MB
@@ -200,7 +163,6 @@ Feature: Pro Upgrade Daemon only runs in environments where necessary
 
     Examples: version
       | release  | machine_type | pkg_name               |
-      | xenial   | gcp.generic  | ubuntu-advantage-tools |
       | bionic   | gcp.generic  | ubuntu-advantage-tools |
       | focal    | gcp.generic  | ubuntu-advantage-tools |
       | jammy    | gcp.generic  | ubuntu-advantage-tools |
@@ -268,7 +230,6 @@ Feature: Pro Upgrade Daemon only runs in environments where necessary
 
     Examples: version
       | release  | machine_type  |
-      | xenial   | azure.generic |
       | bionic   | azure.generic |
       | focal    | azure.generic |
       | jammy    | azure.generic |
@@ -319,7 +280,6 @@ Feature: Pro Upgrade Daemon only runs in environments where necessary
 
     Examples: version
       | release  | machine_type |
-      | xenial   | aws.generic  |
       | bionic   | aws.generic  |
       | focal    | aws.generic  |
       | jammy    | aws.generic  |
@@ -366,9 +326,6 @@ Feature: Pro Upgrade Daemon only runs in environments where necessary
 
     Examples: version
       | release | machine_type |
-      | xenial  | aws.pro      |
-      | xenial  | azure.pro    |
-      | xenial  | gcp.pro      |
       | bionic  | aws.pro      |
       | bionic  | azure.pro    |
       | bionic  | gcp.pro      |

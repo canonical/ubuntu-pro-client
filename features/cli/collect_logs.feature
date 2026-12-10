@@ -12,8 +12,6 @@ Feature: CLI collect-logs command
     When I run `tar zxf pro_logs.tar.gz` with sudo
     Then I verify that files exist matching `logs/`
     When I run `sh -c "ls -1 logs/ | sort -d"` with sudo
-    # On Xenial, the return value for inexistent services is the same as for dead ones (3).
-    # So the -error suffix does not appear there.
     Then stdout matches regexp:
       """
       apt-news.service.txt
@@ -49,7 +47,6 @@ Feature: CLI collect-logs command
 
     Examples: ubuntu release
       | release  | machine_type  | user_spec   |
-      | xenial   | lxd-container | as non-root |
       | bionic   | lxd-container | as non-root |
       | focal    | lxd-container | as non-root |
       | jammy    | lxd-container | as non-root |
@@ -71,8 +68,6 @@ Feature: CLI collect-logs command
     When I run `tar zxf pro_logs.tar.gz` with sudo
     Then I verify that files exist matching `logs/`
     When I run `sh -c "ls -1 logs/ | sort -d"` with sudo
-    # On Xenial, the return value for inexistent services is the same as for dead ones (3).
-    # So the -error suffix does not appear there.
     Then stdout matches regexp:
       """
       apt-news.service.txt
@@ -115,7 +110,6 @@ Feature: CLI collect-logs command
 
     Examples: ubuntu release
       | release  | machine_type  | user_spec   |
-      | xenial   | lxd-container | as non-root |
       | bionic   | lxd-container | as non-root |
       | focal    | lxd-container | as non-root |
       | jammy    | lxd-container | as non-root |

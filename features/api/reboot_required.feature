@@ -130,4 +130,4 @@ Feature: Reboot required API endpoint
 
     Examples: ubuntu release
       | release | machine_type |
-      | xenial  | lxd-vm       |
+      | bionic  | lxd-vm       |

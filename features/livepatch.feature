@@ -37,7 +37,6 @@ Feature: Livepatch
 
     Examples: ubuntu release
       | release | machine_type | livepatch_status |
-      | xenial  | lxd-vm       | warning          |
       | bionic  | lxd-vm       | enabled          |
       | noble   | lxd-vm       | enabled          |
 
@@ -250,7 +249,7 @@ Feature: Livepatch
 
     Examples: ubuntu release
       | release | machine_type |
-      | xenial  | lxd-vm       |
+      | bionic  | lxd-vm       |
 
   @slow
   Scenario Outline: Attached enable livepatch on a machine with fips active
@@ -344,7 +343,6 @@ Feature: Livepatch
 
     Examples: ubuntu release
       | release | machine_type |
-      | xenial  | lxd-vm       |
       | bionic  | lxd-vm       |
 
   Scenario Outline: Livepatch doesn't enable on wsl from a systemd service

@@ -1,7 +1,7 @@
 Feature: APT Messages
 
   @uses.config.contract_token @arm64
-  Scenario Outline: APT JSON Hook prints package counts correctly on xenial
+  Scenario Outline: APT JSON Hook prints package counts correctly
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
     When I attach `contract_token` with sudo
     When I apt upgrade
@@ -73,8 +73,8 @@ Feature: APT Messages
       """
 
     Examples: ubuntu release
-      | release | machine_type  | standard-pkg              | infra-pkg                                            | apps-pkg     |
-      | xenial  | lxd-container | apparmor=2.10.95-0ubuntu2 | curl=7.47.0-1ubuntu2 libcurl3-gnutls=7.47.0-1ubuntu2 | hello=2.10-1 |
+      | release | machine_type  | standard-pkg        | infra-pkg                                     | apps-pkg            |
+      | bionic  | lxd-container | unzip=6.0-21ubuntu1 | gzip=1.6-5ubuntu1.2 gzip-win32=1.6-5ubuntu1.2 | axel=2.16.1-1build1 |
 
   @uses.config.contract_token
   Scenario Outline: APT Hook advertises esm-infra on upgrade
@@ -130,10 +130,9 @@ Feature: APT Messages
       """
 
     Examples: ubuntu release
-      | release | machine_type  | ad_message                                                                                |
-      | xenial  | lxd-container | Learn more about Ubuntu Pro for <version>\.04 at https:\/\/ubuntu\.com\/<version>-04      |
-      | bionic  | lxd-container | Learn more about Ubuntu Pro for 18\.04 at https:\/\/ubuntu\.com\/18-04                    |
-      | focal   | lxd-container | Learn more about Ubuntu Pro at https:\/\/ubuntu\.com\/pro                                 |
+      | release | machine_type  | ad_message                                                        |
+      | bionic  | lxd-container | Learn more about Ubuntu Pro for 18.04 at https://ubuntu.com/18-04 |
+      | focal   | lxd-container | Learn more about Ubuntu Pro at https://ubuntu.com/pro             |
 
   @uses.config.contract_token
   Scenario Outline: APT Hook advertises esm-apps on upgrade
@@ -650,8 +649,6 @@ Feature: APT Messages
 
     Examples: ubuntu release
       | release | machine_type  |
-      | xenial  | lxd-container |
-      | xenial  | lxd-vm        |
       | bionic  | lxd-container |
       | bionic  | lxd-vm        |
       | focal   | lxd-container |
@@ -750,9 +747,6 @@ Feature: APT Messages
 
     Examples: release-per-machine-type
       | release | machine_type  | msg                                                                              |
-      | xenial  | aws.generic   | Learn more about Ubuntu Pro for 16.04 at https://ubuntu.com/16-04                |
-      | xenial  | azure.generic | Learn more about Ubuntu Pro for 16.04 on Azure at https://ubuntu.com/16-04/azure |
-      | xenial  | gcp.generic   | Learn more about Ubuntu Pro for 16.04 at https://ubuntu.com/16-04                |
       | bionic  | aws.generic   | Learn more about Ubuntu Pro for 18.04 at https://ubuntu.com/18-04                |
       | bionic  | azure.generic | Learn more about Ubuntu Pro for 18.04 on Azure at https://ubuntu.com/18-04/azure |
       | bionic  | gcp.generic   | Learn more about Ubuntu Pro for 18.04 at https://ubuntu.com/18-04                |
@@ -1157,12 +1151,11 @@ Feature: APT Messages
       """
 
     Examples: ubuntu release
-      | release | machine_type  | wrong_release | package         | installed_version |
-      | xenial  | lxd-container | bionic        | libcurl3-gnutls | 7.47.0-1ubuntu2   |
-      | bionic  | lxd-container | focal         | xz-utils        | 5.2.2-1.3         |
-      | focal   | lxd-container | bionic        | libcurl4        | 7.68.0-1ubuntu2   |
-      | jammy   | lxd-container | focal         | libcurl4        | 7.81.0-1          |
-      | noble   | lxd-container | jammy         | libcurl4t64     | 8.5.0-2ubuntu10   |
+      | release | machine_type  | wrong_release | package     | installed_version |
+      | bionic  | lxd-container | focal         | xz-utils    | 5.2.2-1.3         |
+      | focal   | lxd-container | bionic        | libcurl4    | 7.68.0-1ubuntu2   |
+      | jammy   | lxd-container | focal         | libcurl4    | 7.81.0-1          |
+      | noble   | lxd-container | jammy         | libcurl4t64 | 8.5.0-2ubuntu10   |
 
   @uses.config.contract_token
   Scenario Outline: APT news selectors (questing and newer)
@@ -1576,7 +1569,6 @@ Feature: APT Messages
 
     Examples: ubuntu release
       | release  | machine_type  |
-      | xenial   | lxd-container |
       | bionic   | lxd-container |
       | focal    | lxd-container |
       | jammy    | lxd-container |

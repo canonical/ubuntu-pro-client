@@ -48,13 +48,13 @@ Feature: Enable anbox on Ubuntu
     Then I will see the following on stdout:
       """
       One moment, checking your subscription first
-      Anbox Cloud is not available for Ubuntu 16.04 LTS (Xenial Xerus).
+      Anbox Cloud is not available for Ubuntu 18.04 LTS (Bionic Beaver).
       Could not enable Anbox Cloud.
       """
 
     Examples: ubuntu release
       | release | machine_type |
-      | xenial  | lxd-vm       |
+      | bionic  | lxd-vm       |
 
   Scenario Outline: Enable Anbox cloud service in a VM
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
