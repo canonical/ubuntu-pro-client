@@ -18,7 +18,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo DEBIAN_FRONTEND=noninteractive apt-get -qy update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get -qy install tox libapt-pkg-dev intltool hunspell
+          sudo DEBIAN_FRONTEND=noninteractive apt-get -qy install tox libapt-pkg-dev gettext intltool hunspell
       - name: Git checkout
         uses: actions/checkout@v3
       - name: Formatting
@@ -33,6 +33,8 @@ jobs:
         run: python3 ./tools/check-versions-are-consistent.py
       - name: Spellcheck messages
         run: tox -e spellcheck
+      - name: Check translations
+        run: make -C debian/po check
   unit-tests:
     name: Unit Tests
     runs-on: ubuntu-22.04
