@@ -63,6 +63,31 @@ Client. Before every release of Ubuntu Pro Client, we will download the latest
 translations from this Launchpad project and integrate them. *Note that this is
 not done yet.*
 
+### Reviewing a translation
+
+CI checks that every `.po` file is valid: for example, that placeholders match
+the English string. Run the same check locally with
+`make -C debian/po check`. Reviewers need to look for what it can't detect:
+
+- **File name**: the name decides which locales the translation applies to.
+  For example, `de.po` covers every German locale, including Austria (`de_AT`)
+  and Switzerland (`de_CH`). Alternatively, one could provide `de_DE.po`, in
+  which case users in Austria and Switzerland would instead see English. Confirm
+  with the translator which locales they intend to translate for.
+- **Commands, flags, and URLs**: these must be exactly the same as in the
+  English string. Our checks can't detect if the translation says
+  `pro diable livepatch` instead of `pro disable livepatch`, and users who copy
+  the command will get an error.
+- **Spaces at the start and end of a string**: if the English string starts or
+  ends with a space, the translation must too. Some messages are made by
+  joining two strings, so a missing space runs the sentences together, as in
+  `aktualisiert.Um die`. CI only checks for missing newlines.
+- **Entries marked `fuzzy`**: the build leaves these out, so users see the
+  English string until someone reviews the entry and removes the marker.
+- **Integration test**: a new language needs a row in the language table in
+  `features/i18n.feature`. This tests that the translation is installed and
+  used.
+
 ## What parts of the Pro Client will get translated?
 
 These **do** get translated:
