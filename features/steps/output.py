@@ -299,3 +299,29 @@ def i_remove_links_from_output(context):
         LINK_START_PATTERN, "", context.process.stdout.strip()
     )
     context.process.stdout = context.process.stdout.replace(LINK_END, "")
+
+
+@then("`{command}` prints the expected text in each language:")
+def then_command_prints_text_in_each_language(context, command):
+    """Check every language on one machine, and report all that fail."""
+    failures = []
+    for row in context.table:
+        when_i_run_command(
+            context,
+            "env LANGUAGE={} {}".format(row["language"], command),
+            "as non-root",
+            verify_return=False,
+        )
+        process = context.process
+        if process.returncode != 0 or row["text"] not in process.stdout:
+            failures.append(
+                "{}: expected to find:\n{}\n"
+                "But the command exited {} with:\n{}".format(
+                    row["language"],
+                    textwrap.indent(row["text"], "  "),
+                    process.returncode,
+                    textwrap.indent(process.stdout + process.stderr, "  "),
+                )
+            )
+    if failures:
+        raise AssertionError("\n".join(failures))

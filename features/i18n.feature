@@ -1,71 +1,41 @@
 Feature: Pro supports multiple languages
 
-  Scenario Outline: Translation works
+  Scenario Outline: Translations are used when installed
     Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
-    When I run shell command `LANGUAGE=pt_BR.UTF-8 pro security-status` as non-root
-    Then stdout contains substring:
-      """
-      Esta máquina NÃO está vinculada a uma assinatura do Ubuntu Pro.
-      """
+    Then `pro --help` prints the expected text in each language:
+      | language    | text                                            |
+      | pt_BR.UTF-8 | status atual de todos os serviços do Ubuntu Pro |
+    # The same value is translated in the table but stays in English in the JSON
     When I run shell command `LANGUAGE=pt_BR.UTF-8 pro status --all` as non-root
-    Then stdout contains substring:
+    Then stdout matches regexp:
       """
-      sim
-      """
-    Then stdout contains substring:
-      """
-      não
+      esm-infra +<table_value>
       """
     When I apt install `jq`
-    And I run shell command `LANGUAGE=pt_BR.UTF-8 pro status --format json | jq .services[0].available` as non-root
+    And I run shell command `LANGUAGE=pt_BR.UTF-8 pro status --all --format json | jq -r '.services[] | select(.name == \"esm-infra\") | .available'` as non-root
     Then I will see the following on stdout:
       """
-      "yes"
+      <json_value>
       """
     When I apt remove `ubuntu-pro-client-l10n`
-    When I run shell command `LANGUAGE=pt_BR.UTF-8 pro security-status` as non-root
+    And I run shell command `LANGUAGE=pt_BR.UTF-8 pro --help` as non-root
     Then stdout contains substring:
       """
-      This machine is NOT attached to an Ubuntu Pro subscription.
+      current status of all Ubuntu Pro services
       """
 
-    Examples: ubuntu release
-      | release  | machine_type  |
-      | bionic   | lxd-container |
-      | focal    | lxd-container |
-      | jammy    | lxd-container |
-      | noble    | lxd-container |
-      | resolute | lxd-container |
+    Examples: LTS releases
+      | release  | machine_type  | table_value | json_value |
+      | bionic   | lxd-container | sim         | yes        |
+      | focal    | lxd-container | sim         | yes        |
+      | jammy    | lxd-container | sim         | yes        |
+      | noble    | lxd-container | sim         | yes        |
+      | resolute | lxd-container | sim         | yes        |
 
-  Scenario Outline: Translation works (non-LTS)
-    Given a `<release>` `<machine_type>` machine with ubuntu-advantage-tools installed
-    When I run shell command `LANGUAGE=pt_BR.UTF-8 pro security-status` as non-root
-    Then stdout contains substring:
-      """
-      Ubuntu Pro não está disponível para versões do Ubuntu não LTS.
-      """
-    When I run shell command `LANGUAGE=pt_BR.UTF-8 pro status --all` as non-root
-    Then stdout contains substring:
-      """
-      não
-      """
-    When I apt install `jq`
-    And I run shell command `LANGUAGE=pt_BR.UTF-8 pro status --format json | jq .result` as non-root
-    Then I will see the following on stdout:
-      """
-      "success"
-      """
-    When I apt remove `ubuntu-pro-client-l10n`
-    When I run shell command `LANGUAGE=pt_BR.UTF-8 pro security-status` as non-root
-    Then stdout contains substring:
-      """
-      Ubuntu Pro is not available for non-LTS releases.
-      """
-
-    Examples: ubuntu release
-      | release  | machine_type  |
-      | questing | lxd-container |
-      | stonking | lxd-container |
+    Examples: non-LTS releases
+      | release  | machine_type  | table_value | json_value |
+      | questing | lxd-container | não         | no         |
+      | stonking | lxd-container | não         | no         |
 
   # Note: Translations do work on xenial, but our test environment triggers a bug in python that
   # causes it to think we're in an ascii-only environment
