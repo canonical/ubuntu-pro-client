@@ -6,6 +6,9 @@ Ubuntu Pro Client network requirements
 The Ubuntu Pro Client (``pro``) and Ubuntu Pro services need to make network
 requests to certain services to function correctly.
 
+If you use a firewall, allow outbound connections to the endpoints listed below
+for the services you use.
+
 .. note::
 
     You can also refer to our
