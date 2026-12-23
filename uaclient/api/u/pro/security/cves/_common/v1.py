@@ -360,8 +360,9 @@ class VulnerabilityParser(metaclass=abc.ABCMeta):
         If we detect that, we will:
 
         1. Check if versions of the source package associated with the
-           binary package is higher than the vulnerability source fix
-           version. If it is, we can say that the system is not vulnerable.
+           binary package is equal to or higher than the vulnerability
+           source fix version. If it is, we can say that the system is not
+           vulnerable.
         2. If it is not, then the binary package is affected by the issue, but
            we can't say what the user needs to do to fix it.
         """
@@ -375,7 +376,7 @@ class VulnerabilityParser(metaclass=abc.ABCMeta):
                 apt.version_compare(
                     installed_source_pkg_version, vuln_source_fixed_version
                 )
-                > 0
+                >= 0
             ):
                 return False
             else:
